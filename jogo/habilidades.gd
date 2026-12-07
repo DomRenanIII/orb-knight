@@ -159,3 +159,103 @@ static func custo(classe: String, id: String, compradas: Dictionary) -> int:
 	var no := dados(classe, id)
 	var g := grau(compradas, id)
 	return no["custos"][mini(g, no["custos"].size() - 1)] if not no.is_empty() else 0
+
+
+## Ficha de cada habilidade para o painel do menu: tipo, como funciona no combate, como usar e
+## qual animação mostrar na prévia (como os vídeos curtos da árvore do God of War).
+const DETALHES := {
+	# ---------------- guerreiro: Lâmina
+	"lamina1": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa. Vale para o ataque normal (clique esquerdo / ENTER), o Giro e a Investida.",
+		"combate": "Cada golpe da espada tira mais vida. Com 3 graus, um slime de nível 1 cai em um golpe a menos."},
+	"critico": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa. Acontece sozinha, por sorte, em qualquer golpe.",
+		"combate": "De vez em quando um golpe causa DANO DOBRADO (o número aparece maior). A Sorte dos equipamentos aumenta a chance."},
+	"investida": {"tipo": "Muda um movimento", "anim": "rolar", "uso": "Role com SHIFT na direção dos inimigos.",
+		"combate": "O rolamento vira um ataque: quem estiver no caminho leva o dano da sua espada. Ótimo para atravessar um grupo e sair do cerco."},
+	"lamina2": {"tipo": "Passiva", "anim": "ataque_baixo", "uso": "Sempre ativa.",
+		"combate": "Mais +2 de dano por grau em todos os golpes. É o maior aumento de dano da árvore."},
+	"giro_amplo": {"tipo": "Melhora o Especial", "anim": "especial", "uso": "Use o Giro com R ou clique direito.",
+		"combate": "O Giro pega inimigos mais longe. Bom quando você está cercado: espere eles chegarem e gire."},
+	"execucao": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa. Funciona contra inimigos quase mortos (barra de vida no fim).",
+		"combate": "Inimigos com menos de 25% de vida levam DANO TRIPLO: termina lutas longas e chefes na fase final."},
+	"recarga": {"tipo": "Melhora o Especial", "anim": "especial", "uso": "Passiva. Veja a barrinha do Giro embaixo da vida.",
+		"combate": "O Giro volta mais rápido, então você pode usá-lo muito mais vezes por luta."},
+	"sede_sangue": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa. Bata para se curar.",
+		"combate": "Parte do dano que você causa vira vida. Quanto mais agressivo, mais você aguenta."},
+	# ---------------- guerreiro: Guarda
+	"vigor": {"tipo": "Passiva", "anim": "idle", "uso": "Sempre ativa.", "combate": "Mais vida máxima: você aguenta mais pancadas antes de precisar de um Frasco."},
+	"pele_ferro": {"tipo": "Passiva", "anim": "dano", "uso": "Sempre ativa.", "combate": "Todo dano que você recebe diminui. Soma com a Defesa das armaduras."},
+	"folego": {"tipo": "Passiva", "anim": "rolar", "uso": "Sempre ativa. A barra verde embaixo da vida é o fôlego.",
+		"combate": "Mais fôlego = mais ataques e rolamentos seguidos antes de ficar cansado."},
+	"regeneracao": {"tipo": "Passiva", "anim": "idle", "uso": "Sempre ativa, mesmo lutando.", "combate": "A vida volta sozinha aos pouquinhos. Economiza Frascos entre as lutas."},
+	"esquiva": {"tipo": "Melhora o rolamento", "anim": "rolar", "uso": "Role com SHIFT bem na hora em que o inimigo atacar.",
+		"combate": "Você fica invencível por mais tempo no rolamento: fica mais fácil passar por dentro de um golpe sem tomar dano."},
+	"gole": {"tipo": "Melhora os Frascos", "anim": "idle", "uso": "Beba um Frasco Rubro com F.", "combate": "Cada Frasco cura mais. Também para o sangramento, como antes."},
+	"segundo_folego": {"tipo": "Passiva (1x por vida)", "anim": "morte", "uso": "Acontece sozinha quando sua vida chega a zero.",
+		"combate": "Em vez de morrer, você volta com 40% da vida. Só uma vez até descansar ou morrer de verdade."},
+	# ---------------- mago: Fogo
+	"chama1": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa. Vale para a bola de fogo (clique esquerdo) e a Nova de Gelo.",
+		"combate": "Cada magia tira mais vida."},
+	"explosao": {"tipo": "Melhora o ataque", "anim": "ataque_direita", "uso": "Atire a bola de fogo no meio de um grupo.",
+		"combate": "A explosão da bola de fogo fica maior e atinge mais inimigos de uma vez."},
+	"faisca": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa.", "combate": "Chance de a magia causar DANO DOBRADO."},
+	"chama2": {"tipo": "Passiva", "anim": "ataque_baixo", "uso": "Sempre ativa.", "combate": "Mais +2 de dano por grau em todas as magias."},
+	"brasas": {"tipo": "Passiva", "anim": "ataque_direita", "uso": "Sempre ativa.", "combate": "Inimigos atingidos pegam fogo e perdem vida por alguns segundos."},
+	"bola_dupla": {"tipo": "Melhora o ataque", "anim": "ataque_direita", "uso": "Ataque normalmente (clique esquerdo).",
+		"combate": "Cada ataque lança DUAS bolas de fogo em leque: o dobro de dano em quem estiver na frente."},
+	"canalizacao": {"tipo": "Passiva", "anim": "canalizar", "uso": "Sempre ativa.", "combate": "Você ataca mais rápido."},
+	# ---------------- mago: Gelo e Arcano
+	"mente": {"tipo": "Passiva", "anim": "idle", "uso": "Sempre ativa.", "combate": "Mais vida máxima."},
+	"nova_ampla": {"tipo": "Melhora o Especial", "anim": "especial", "uso": "Use a Nova de Gelo com R ou clique direito.",
+		"combate": "A Nova congela inimigos mais longe. Use quando estiver cercado e fuja ou bata neles congelados."},
+	"passo_arcano": {"tipo": "Muda um movimento", "anim": "rolar", "uso": "Aperte SHIFT: em vez de rolar, você se teleporta.",
+		"combate": "Um teleporte curto e invencível: atravessa inimigos e ataques e não para em paredes finas."},
+	"congelamento": {"tipo": "Melhora o Especial", "anim": "especial", "uso": "Use a Nova de Gelo (R).", "combate": "Os inimigos ficam congelados por mais tempo."},
+	"armadura_gelo": {"tipo": "Passiva", "anim": "dano", "uso": "Sempre ativa.", "combate": "Todo dano recebido diminui."},
+	"recarga_gelo": {"tipo": "Melhora o Especial", "anim": "especial", "uso": "Passiva.", "combate": "A Nova de Gelo volta mais rápido."},
+	"regen_arcana": {"tipo": "Passiva", "anim": "idle", "uso": "Sempre ativa.", "combate": "A vida volta sozinha aos pouquinhos."},
+	# ---------------- Fúria (as duas classes)
+	"possessao": {"tipo": "ATIVA · tecla Q", "anim": "furia", "uso": "Lute para encher a barra roxa de FÚRIA (embaixo do fôlego). Cheia, aperte Q.",
+		"combate": "Por ~10 s: olhos negros e amarelos, +50% de dano, -25% de dano recebido, rouba vida e fica mais rápido. Use contra chefes e grupos grandes."},
+	"furia_tempo": {"tipo": "Melhora a Possessão", "anim": "furia", "uso": "Passiva.", "combate": "A Possessão dura mais. A barra roxa esvazia mais devagar."},
+	"furia_ganho": {"tipo": "Melhora a Possessão", "anim": "furia_ataque", "uso": "Passiva: bata e apanhe para encher a barra.",
+		"combate": "A barra de Fúria enche mais rápido: você entra em Possessão mais vezes por luta."},
+	"furia_roubo": {"tipo": "Melhora a Possessão", "anim": "furia_ataque", "uso": "Passiva, só possuído.", "combate": "Possuído, você rouba ainda mais vida a cada golpe."},
+	"furia_onda": {"tipo": "Melhora a Possessão", "anim": "furia", "uso": "Aperte Q perto dos inimigos.",
+		"combate": "Ao ser possuído, uma onda roxa explode à sua volta e fere todos por perto. Use cercado!"},
+	"furia_dano": {"tipo": "Melhora a Possessão", "anim": "furia_ataque", "uso": "Passiva, só possuído.", "combate": "Possuído, seu dano sobe ainda mais."},
+	"inabalavel": {"tipo": "Melhora a Possessão", "anim": "furia", "uso": "Passiva, só possuído.",
+		"combate": "Possuído, ninguém te empurra nem te atordoa e o fôlego não acaba: ataque e role sem parar."},
+}
+
+const NOMES_EFEITO := {
+	"dano": ["Dano", "+%d", 1.0], "critico": ["Chance de crítico", "+%d%%", 100.0], "dash": ["", "", 0.0],
+	"raio_especial": ["Alcance do especial", "+%d%%", 100.0], "execucao": ["", "", 0.0],
+	"recarga_especial": ["Recarga do especial", "-%d%% tempo", 100.0], "roubo": ["Roubo de vida", "%d%% do dano", 100.0],
+	"vida": ["Vida máxima", "+%d", 1.0], "reducao": ["Dano recebido", "-%d%%", 100.0], "estamina": ["Fôlego", "+%d", 1.0],
+	"regen": ["Regeneração", "+%.1f/s", 1.0], "iframes": ["Invencível no rolamento", "+%.2f s", 1.0],
+	"frasco_cura": ["Cura do Frasco", "+%d", 1.0], "reviver": ["", "", 0.0], "raio_explosao": ["Tamanho da explosão", "+%d%%", 100.0],
+	"arma_queimar": ["", "", 0.0], "bola_dupla": ["", "", 0.0], "recarga_ataque": ["Velocidade de ataque", "+%d%%", 100.0],
+	"congelar": ["Tempo congelado", "+%.1f s", 1.0], "furia": ["", "", 0.0], "furia_tempo": ["Duração da Possessão", "+%d s", 1.0],
+	"furia_ganho": ["Ganho de Fúria", "+%d%%", 100.0], "furia_roubo": ["Roubo de vida possuído", "+%d%%", 100.0],
+	"furia_onda": ["", "", 0.0], "furia_dano": ["Dano possuído", "+%d%%", 100.0], "inabalavel": ["", "", 0.0],
+}
+
+
+static func detalhes(id: String) -> Dictionary:
+	return DETALHES.get(id, {"tipo": "Passiva", "anim": "idle", "uso": "", "combate": ""})
+
+
+## "Dano: +2 → +3" (total no grau atual e no próximo)
+static func texto_efeito(no: Dictionary, g: int) -> String:
+	var linhas := []
+	for k in no.get("efeito", {}):
+		var info: Array = NOMES_EFEITO.get(k, ["", "", 0.0])
+		if info[0] == "":
+			continue
+		var v: float = no["efeito"][k] * info[2]
+		var agora: String = (info[1] % (v * g)) if g > 0 else "—"
+		if g >= max_grau(no):
+			linhas.append("%s: %s" % [info[0], agora])
+		else:
+			linhas.append("%s: %s  →  %s" % [info[0], agora, info[1] % (v * (g + 1))])
+	return "\n".join(linhas)

@@ -24,34 +24,56 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	var fundo := ColorRect.new()
-	fundo.color = Color(0.02, 0.01, 0.01, 0.78)
+	fundo.color = Color(0.015, 0.01, 0.015, 0.82)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
 	_painel = PanelContainer.new()
 	_painel.set_anchors_preset(Control.PRESET_CENTER)
-	_painel.position = Vector2(-610, -345)
-	_painel.size = Vector2(1220, 690)
+	_painel.position = Vector2(-628, -352)
+	_painel.size = Vector2(1256, 704)
+	var est := Estilo.caixa(Color(0.045, 0.032, 0.04, 0.97), Estilo.OURO, 2, 12, 18)
+	est.content_margin_left = 16
+	est.content_margin_right = 16
+	est.content_margin_top = 8
+	est.content_margin_bottom = 8
+	_painel.add_theme_stylebox_override("panel", est)
 	add_child(_painel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	_painel.add_child(v)
+	# cabeçalho: título, recursos e Essência
 	var cab := HBoxContainer.new()
+	cab.add_theme_constant_override("separation", 14)
 	v.add_child(cab)
-	var titulo := Jogo.rotulo("Orb of Fury", 34, Jogo.COR_OURO, Jogo.FONTE_TITULO)
-	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var titulo := Jogo.rotulo("Orb of Fury", 30, Estilo.OURO_CLARO, Jogo.FONTE_TITULO)
 	cab.add_child(titulo)
-	_lbl_ouro = Jogo.rotulo("", 24, Jogo.COR_OURO_CLARO, Jogo.FONTE_TITULO)
+	_lbl_recursos = Jogo.rotulo("", 1)
+	_recursos_box = HBoxContainer.new()
+	_recursos_box.add_theme_constant_override("separation", 14)
+	_recursos_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_recursos_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	cab.add_child(_recursos_box)
+	_lbl_ouro = Jogo.rotulo("", 22, Estilo.OURO_CLARO, Jogo.FONTE_TITULO)
 	cab.add_child(_lbl_ouro)
 	var fechar := Button.new()
-	fechar.text = "Voltar ao jogo"
+	fechar.text = "✕  Voltar (TAB)"
 	fechar.focus_mode = Control.FOCUS_NONE
+	Estilo.estilo_botao(fechar)
 	fechar.pressed.connect(fechar_menu)
 	cab.add_child(fechar)
-	_lbl_recursos = Jogo.rotulo("", 17, Jogo.COR_LINHO, Jogo.FONTE_BOTAO)
-	v.add_child(_lbl_recursos)
+	# abas grandes
+	_barra_abas = HBoxContainer.new()
+	_barra_abas.add_theme_constant_override("separation", 6)
+	v.add_child(_barra_abas)
+	var filete := ColorRect.new()
+	filete.color = Color(Estilo.OURO, 0.4)
+	filete.custom_minimum_size = Vector2(0, 1)
+	v.add_child(filete)
 	_abas = TabContainer.new()
 	_abas.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_abas.focus_mode = Control.FOCUS_NONE
+	_abas.tabs_visible = false
+	_abas.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	v.add_child(_abas)
 	_arvore_ui = ArvoreUI.new()
 	_arvore_ui.name = "Habilidades"
@@ -66,14 +88,45 @@ func _ready() -> void:
 		_abas.add_child(_aba_loja())
 	_abas.add_child(_aba_bestiario())
 	_abas.add_child(_aba_controles())
-	_dica = Jogo.rotulo("", 16, Color(0.85, 0.8, 0.72))
-	_dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_dica.custom_minimum_size = Vector2(0, 30)
-	v.add_child(_dica)
+	_abas.tab_changed.connect(func(_i): _montar_abas())
+	_montar_abas()
+	var rod := Estilo.painel(Color(0.03, 0.02, 0.025, 0.9))
+	var est_rod: StyleBoxFlat = rod.get_theme_stylebox("panel")
+	est_rod.content_margin_top = 2
+	est_rod.content_margin_bottom = 2
+	est_rod.content_margin_left = 10
+	v.add_child(rod)
+	_dica = Estilo.texto("", 15, Estilo.TEXTO, 1180)
+	_dica.custom_minimum_size = Vector2(1180, 22)
+	rod.add_child(_dica)
 	Jogo.ouro_mudou.connect(func(_o):
 		if aberto: _atualizar_topo())
 	Jogo.recursos_mudaram.connect(func():
 		if aberto: _atualizar_topo())
+
+
+const ICONES_ABA := {"Habilidades": "lamina1", "Equipamento": "couraca", "Forja e Craft": "picareta", "Loja": "espada1",
+	"Bestiário": "st_maldicao", "Controles": "recarga"}
+var _barra_abas: HBoxContainer
+var _recursos_box: HBoxContainer
+
+
+func _montar_abas() -> void:
+	for c in _barra_abas.get_children():
+		c.queue_free()
+	for i in _abas.get_tab_count():
+		var nome := _abas.get_tab_title(i)
+		var b := Button.new()
+		b.text = " " + nome
+		var ic := Loja.icone(ICONES_ABA.get(nome, "recarga"))
+		b.icon = _icone_escalado(ic, 2) if ic else null
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(0, 40)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Estilo.estilo_aba(b, i == _abas.current_tab)
+		var idx := i
+		b.pressed.connect(func(): _abas.current_tab = idx)
+		_barra_abas.add_child(b)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -102,6 +155,7 @@ func abrir(aba := -1) -> void:
 	get_tree().paused = true
 	if aba >= 0:
 		_abas.current_tab = aba
+	_montar_abas()
 	_arvore_ui.player = player
 	_equip_ui.player = player
 	_atualizar()
@@ -125,10 +179,21 @@ func fechar_menu() -> void:
 
 
 func _atualizar_topo() -> void:
-	_lbl_ouro.text = "%s: %d   " % [Jogo.nome_moeda(), Jogo.ouro]
-	_lbl_recursos.text = "Madeira %d  ·  Pedra %d  ·  Ferro %d  ·  Cristal %d  ·  Erva %d  ·  Frascos %d/%d" % [
-		Jogo.recursos["madeira"], Jogo.recursos["pedra"], Jogo.recursos["ferro"], Jogo.recursos["cristal"],
-		Jogo.recursos["erva"], Jogo.frascos, Jogo.frascos_max]
+	_lbl_ouro.text = "%s  %d" % [Jogo.nome_moeda(), Jogo.ouro]
+	for c in _recursos_box.get_children():
+		c.queue_free()
+	for r in ["madeira", "pedra", "ferro", "cristal", "erva", "frasco"]:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 4)
+		var ic := TextureRect.new()
+		ic.texture = _icone_escalado(Loja.icone(r), 2)
+		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		h.add_child(ic)
+		var txt := ("%d/%d" % [Jogo.frascos, Jogo.frascos_max]) if r == "frasco" else str(Jogo.recursos[r])
+		var l := Jogo.rotulo(txt, 18, Estilo.TEXTO, Jogo.FONTE_BOTAO)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(l)
+		_recursos_box.add_child(h)
 
 
 func _atualizar() -> void:
@@ -193,7 +258,7 @@ func _montar_craft() -> void:
 	var estacoes := [estacao] if estacao != "" else Receitas.ESTACOES.keys()
 	for est in estacoes:
 		var info: Dictionary = Receitas.ESTACOES[est]
-		_craft.add_child(_titulo_secao("%s  ·  %s" % [info["nome"], info["desc"]]))
+		_craft.add_child(Estilo.secao("%s  —  %s" % [info["nome"], info["desc"]], Estilo.OURO, 18))
 		var grade := GridContainer.new()
 		grade.columns = 3
 		grade.add_theme_constant_override("h_separation", 10)
@@ -203,7 +268,12 @@ func _montar_craft() -> void:
 			var st := Receitas.estado(r)
 			var b := Button.new()
 			b.focus_mode = Control.FOCUS_NONE
-			b.custom_minimum_size = Vector2(360, 72)
+			b.custom_minimum_size = Vector2(380, 76)
+			var cor_r: Color = Equip.cor(r["item"]) if r.has("item") else Estilo.OURO
+			for st_ in ["normal", "hover", "pressed", "disabled", "focus"]:
+				var sb := Estilo.caixa(Color(0.08, 0.06, 0.06, 0.95) if st_ != "hover" else Color(cor_r, 0.18),
+					Color(cor_r, 0.9 if st_ == "hover" else 0.55), 2, 8)
+				b.add_theme_stylebox_override(st_, sb)
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			var tex: Texture2D = Equip.icone(r["item"]) if r.has("item") else Loja.icone(r["id"] if r["id"] != "frasco" else "frasco")
 			b.icon = _icone_escalado(tex, 2) if tex else null
@@ -310,8 +380,8 @@ func _montar_loja() -> void:
 		grade.add_child(b)
 
 
-func _titulo_secao(t: String) -> Label:
-	return Jogo.rotulo(t, 22, Jogo.COR_OURO, Jogo.FONTE_TITULO)
+func _titulo_secao(t: String) -> Control:
+	return Estilo.secao(t, Estilo.OURO, 18)
 
 
 func _cartao_item(icone: String, nome: String, preco: int, desc: String, estado: String, tex: Texture2D = null) -> Button:

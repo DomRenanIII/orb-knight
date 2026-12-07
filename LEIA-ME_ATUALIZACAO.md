@@ -177,3 +177,10 @@ Se você morrer lá dentro, a Essência fica na entrada da masmorra, do lado de 
 - As masmorras ficam em `masmorra/masmorra.gd` (gerador de salas + TileMapLayer com colisão).
 - Os inimigos novos ficam em `Inimigo.NOVOS`, e os padrões dos chefes em `historia/chefe.gd`.
 - A dificuldade é ajustada em `Inimigo.DIFICULDADE`.
+
+## Atualização 6 — menu novo
+
+- Menu (TAB) redesenhado: moldura dourada, abas grandes com ícones, recursos com ícones no topo e barra de dicas embaixo.
+- Árvore de habilidades: ficha da habilidade com prévia animada do golpe, tipo (ativa/passiva/muda movimento), Maestria, efeito "agora → próximo nível" e as seções O que faz / No combate / Como usar.
+- Equipamento: painéis organizados, barras de atributo, comparação verde/vermelho ao passar o mouse.
+- Novo arquivo UI/estilo.gd centraliza cores e caixas do visual.
