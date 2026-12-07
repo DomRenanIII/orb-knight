@@ -184,3 +184,12 @@ Se você morrer lá dentro, a Essência fica na entrada da masmorra, do lado de 
 - Árvore de habilidades: ficha da habilidade com prévia animada do golpe, tipo (ativa/passiva/muda movimento), Maestria, efeito "agora → próximo nível" e as seções O que faz / No combate / Como usar.
 - Equipamento: painéis organizados, barras de atributo, comparação verde/vermelho ao passar o mouse.
 - Novo arquivo UI/estilo.gd centraliza cores e caixas do visual.
+
+## Atualização 7 — controles de celular
+
+- Novo UI/controles_toque.gd: analógico flutuante (esquerda) e botões ATACAR, ESPECIAL, ROLAR, CURA, FÚRIA, USAR e ONDA (só no modo Defesa).
+- Só aparecem em celular/tablet (Android, iOS ou navegador de celular). No PC ficam escondidos.
+- Para testar no PC: rode o jogo com o argumento `-- --toque` (Projeto > Configurações > Executar > argumentos, ou `godot -- --toque`).
+- Os botões disparam as mesmas ações do teclado; somem durante diálogos, menus e lojas.
+- A tela gira só na horizontal no celular (project.godot: orientação paisagem com sensor).
+- A aba Controles do menu mostra a explicação dos botões de toque quando está no celular.

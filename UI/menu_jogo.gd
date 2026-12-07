@@ -537,6 +537,19 @@ func _aba_controles() -> Control:
 		["ESPAÇO", "Começar a próxima onda sem esperar"],
 		["TAB", "Abrir/fechar este menu"],
 	]
+	if ControlesToque.deve_aparecer():
+		linhas = [
+			["Analógico (lado esquerdo)", "Encoste o dedo na parte de baixo da esquerda e arraste para andar"],
+			["ATACAR", "Toque para golpear; segure para emendar golpes. Tocar no chão ataca naquela direção"],
+			["ESPECIAL", "Giro ou Nova de Gelo (o anel mostra a recarga)"],
+			["ROLAR", "Esquiva com invencibilidade (gasta fôlego)"],
+			["USAR", "Interagir / minerar (segure para continuar minerando)"],
+			["CURA", "Beber um Frasco Rubro"],
+			["FÚRIA", "Pulsa quando a barra enche: toque para a POSSESSÃO"],
+			["Barra de baixo + toque no chão", "Escolher e colocar defesas (modo Defesa)"],
+			["ONDA", "Começar a próxima onda sem esperar (modo Defesa)"],
+			["Botão Menu (canto de cima)", "Abrir este menu; toque em Voltar para fechar"],
+		]
 	for l in linhas:
 		var h := HBoxContainer.new()
 		var a := Jogo.rotulo(l[0], 19, Jogo.COR_OURO_CLARO, Jogo.FONTE_BOTAO)

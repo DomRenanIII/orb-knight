@@ -71,6 +71,9 @@ func _ready() -> void:
 	# o nome do projeto continua "Orb Knight" para não perder os saves; a janela mostra o nome novo
 	DisplayServer.window_set_title("Orb of Fury")
 	_registrar_controles()
+	# controles de toque: só aparecem no celular/tablet (ou no PC com "-- --toque")
+	if ControlesToque.deve_aparecer():
+		add_child(ControlesToque.new())
 	# o tema fica salvo em res://fontes/tema.tres (Projeto > Configurações > GUI > Tema),
 	# assim vale para TODA a interface, inclusive dentro de CanvasLayers
 	tema = load("res://fontes/tema.tres") if ResourceLoader.exists("res://fontes/tema.tres") else criar_tema()
