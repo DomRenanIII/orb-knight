@@ -167,110 +167,80 @@ ROXO_E = (160, 70, 255)
 
 
 def heroi_quadro(f):
+    """O Orb na forma de Possessão: vermelho, olhos negros com o centro amarelo, espada de fita roxa
+    envolta em energia roxa. Sem a outra mão."""
     S = 128
     t = Tela(S, S)
     resp = math.sin(f / 8 * math.tau)
-    cx, cy = 60, 80 + resp * 0.8
-    r = 24
-    # sombra no chão
+    cx, cy = 70, 78 + resp * 0.8
+    r = 26
     sm = Tela(S, S)
-    sm.elipse(cx + 4, 108, 30, 5, (0, 0, 0, 120))
+    sm.elipse(cx + 3, 108, 30, 5, (0, 0, 0, 130))
     t.colar(sm)
-    # capa esfarrapada atrás, esvoaçando para a esquerda com o vento
-    capa = Tela(S, S)
-    vento = math.sin(f / 8 * math.tau)
-    y0 = int(cy - 22)
-    for y in range(y0, int(cy + 16)):
-        u = (y - y0) / 38
-        esq = cx - 14 - 36 * (u ** 0.6) - vento * 4 * u
-        for x in range(int(esq), int(cx + 6)):
-            fundo = cy + 16 - ((x * 5 + f * 3) % 7) * 1.1 - abs(math.sin((x + f) * 0.5)) * 3
-            if y <= fundo:
-                borda_sup = y < y0 + 3 + (x - esq) * 0.02
-                capa.set(x, y, c4((150, 30, 42)) if borda_sup else (c4((104, 16, 30)) if (x - esq) > 4 else c4((62, 10, 20))))
-    capa.contornar(CONTORNO)
-    t.colar(capa)
+    # aura sombria da possessão em volta do corpo
+    brilho(t, cx, cy, 16 + resp, (120, 30, 200), 70)
     # corpo
     m = massa(S, S, cx, cy, r, r)
-    corpo = pintar(m, CORPO[0], CORPO[1], CORPO[2], brilho=True, brilho_cor=(170, 160, 200, 255), brilho_cinza=(110, 104, 130, 255))
-    t.colar(corpo)
-    # luz de borda roxa (contraluz do eclipse) na direita
-    for y in range(S):
-        for x in range(S - 1):
-            if m[y, x] and not m[y, x + 1]:
-                t.set(x - 1, y, c4((120, 70, 170)))
-                t.set(x - 2, y, c4((70, 44, 104)))
-    # rachaduras de energia roxa no corpo
-    for (pts) in [[(cx - 14, cy + 8), (cx - 9, cy + 12), (cx - 10, cy + 17)], [(cx + 9, cy - 15), (cx + 13, cy - 10), (cx + 12, cy - 4)]]:
-        for (a, b) in zip(pts, pts[1:]):
-            t.linha(a[0], a[1], b[0], b[1], c4((180, 110, 255)))
-    # olhos amarelos furiosos (fendas inclinadas) com brilho pulsando
+    t.colar(pintar(m, (218, 24, 40, 255), (98, 10, 30, 255), (240, 60, 70, 255), brilho=True))
+    for y in range(S):  # faixa do meio-tom (igual ao orb do jogo)
+        for x in range(S):
+            if m[y, x] and ((x - cx + 4) ** 2 + (y - cy + 3) ** 2) > (r * 0.93) ** 2 and t.px[y, x][0] == 218:
+                t.set(x, y, c4((168, 16, 36)))
+    # olhos negros com o centro amarelo brilhando
     pulso = 0.75 + 0.25 * math.sin(f / 8 * math.tau * 2)
     for lado in (-1, 1):
-        ex, ey = cx + lado * 9, cy - 3
-        brilho(t, ex, ey, 4.5, (255, 190, 40), int(110 * pulso))
-        for i in range(8):
-            xx = ex - 4 + i
-            # fenda inclinada: mais baixa perto do nariz (cara de fúria)
-            inc = (i if lado < 0 else 7 - i) * 0.35
-            for j in range(3):
-                c = (255, 248, 200) if j == 1 and 1 < i < 6 else (255, 200, 50)
-                t.set(xx, ey - 1 + inc + j, c4(c))
-            t.set(xx, ey - 2 + inc, CONTORNO)
-    # espada larga, envolta em energia roxa
-    hx, hy = cx + 24, cy + 6
-    ang = math.radians(-62)
-    dx, dy = math.cos(ang), math.sin(ang)
-    px, py = -dy, dx
-    comp = 70
+        ex, ey = cx + lado * 10, cy - 3
+        brilho(t, ex, ey, 4, (255, 200, 30), int(120 * pulso))
+        olho = Tela(S, S)
+        olho.retangulo(ex - 4, ey - 5, ex + 4, ey + 5, (8, 4, 8, 255))
+        for (x, y) in [(ex - 4, ey - 5), (ex + 4, ey - 5), (ex - 4, ey + 5), (ex + 4, ey + 5)]:
+            olho.set(x, y, (0, 0, 0, 0))
+        olho.retangulo(ex - 1, ey - 2, ex + 2, ey + 2, (255, 222, 20, 255))
+        olho.retangulo(ex, ey - 1, ex + 1, ey + 1, (255, 250, 170, 255))
+        t.colar(olho)
+        for k in range(6):  # sobrancelha pesada (cara de fúria)
+            yy = ey - 7 + ((k // 2) if lado < 0 else ((5 - k) // 2))
+            t.set(ex - 3 + k, yy, CONTORNO)
+            t.set(ex - 3 + k, yy + 1, c4((98, 10, 30)))
+    # espada em pé, à esquerda, com fita roxa e energia roxa
+    hx, hy = cx - r - 8, cy + 8
+    comp = 58
     aura = Tela(S, S)
     rng = np.random.RandomState(f * 31 + 7)
-    for s in range(6, comp, 2):
-        bx, by = hx + dx * s, hy + dy * s
-        rr = 4.5 + math.sin(s * 0.35 + f * 1.3) * 1.5
+    for s_ in range(6, comp, 2):
+        bx, by = hx, hy - s_
+        rr = 4.5 + math.sin(s_ * 0.35 + f * 1.3) * 1.5
         aura.circulo(bx, by, rr + 4.5, (110, 30, 220, 90))
         aura.circulo(bx, by, rr + 1.5, (150, 70, 255, 170))
         aura.circulo(bx, by, rr * 0.6, (215, 160, 255, 210))
-        # línguas de energia subindo
         if rng.rand() < 0.75:
             alt = 5 + rng.rand() * 12
-            lx = bx + px * rng.uniform(-4, 4)
+            lx = bx + rng.uniform(-5, 5)
             for k in range(int(alt)):
                 aura.set(lx + math.sin(k * 0.8 + f) * 1.2, by - 3 - k, (200, 140, 255, int(220 * (1 - k / alt))))
     t.colar(aura)
     lam = Tela(S, S)
-    for s in range(0, int(comp * 2)):
-        s2 = s * 0.5
-        bx, by = hx + dx * (s2 + 5), hy + dy * (s2 + 5)
-        larg = 2 if s2 < comp - 6 else (1 if s2 < comp - 3 else 0)
+    for s_ in range(5, comp):
+        larg = 2 if s_ < comp - 4 else (1 if s_ < comp - 2 else 0)
         for w in range(-larg, larg + 1):
-            c = (64, 64, 78) if w > 0 else ((112, 110, 128) if w == 0 else (190, 186, 210))
-            lam.setf(bx + px * w + 0.5, by + py * w + 0.5, c4(c))
-    # sulco central com runas roxas
-    for s in range(10, comp - 8, 5):
-        lam.set(hx + dx * s, hy + dy * s, c4((210, 150, 255)))
+            lam.set(hx + w, hy - s_, c4((255, 255, 255)) if w <= 0 else c4((200, 200, 210)))
+    for k, s_ in enumerate(range(8, comp - 4, 4)):  # fita roxa enrolada
+        for w in range(-2, 3):
+            lam.set(hx + w, hy - s_ - (w + 2) * 0.5, c4((103, 8, 176)) if k % 2 == 0 else c4((64, 20, 97)))
     lam.contornar(CONTORNO)
     t.colar(lam)
-    gu = Tela(S, S)  # guarda e cabo
-    for w in range(-8, 9):
-        gu.setf(hx + dx * 4 + px * w + 0.5, hy + dy * 4 + py * w + 0.5, c4((52, 46, 58)))
-        gu.setf(hx + dx * 5 + px * w + 0.5, hy + dy * 5 + py * w + 0.5, c4((80, 72, 88)))
-    for s in range(-8, 3):
-        gu.setf(hx + dx * s + 0.5, hy + dy * s + 0.5, c4((40, 22, 22) if s % 2 else (70, 40, 34)))
-    gu.circulo(hx - dx * 9, hy - dy * 9, 2, c4((90, 80, 100)))
+    gu = Tela(S, S)
+    gu.retangulo(hx - 6, hy - 5, hx + 6, hy - 3, c4((240, 230, 0)))
+    gu.retangulo(hx - 3, hy - 2, hx + 3, hy - 2, c4((200, 180, 0)))
     gu.contornar(CONTORNO)
     t.colar(gu)
-    # mãos
-    for (x, y) in [(hx, hy), (cx - 25, cy + 9)]:
-        mm = Tela(S, S)
-        mm.circulo(x, y, 4, c4(CORPO[1][:3]))
-        mm.set(x - 1, y - 1, c4((70, 64, 86)))
-        mm.contornar(CONTORNO)
-        t.colar(mm)
-    # faíscas roxas
+    mm = Tela(S, S)
+    mm.circulo(hx, hy + 1, 4.5, c4((122, 24, 24)))
+    mm.contornar(CONTORNO)
+    t.colar(mm)
     for k in range(5):
-        s = rng.uniform(10, comp)
-        t.set(hx + dx * s + rng.uniform(-9, 9), hy + dy * s - rng.uniform(4, 16), c4((235, 210, 255)))
+        s_ = rng.uniform(10, comp)
+        t.set(hx + rng.uniform(-9, 9), hy - s_ - rng.uniform(4, 12), c4((235, 210, 255)))
     return t
 
 

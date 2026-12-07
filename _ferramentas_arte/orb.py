@@ -240,6 +240,33 @@ def corpo(cx=CX, cy=CY, rx=R, ry=R, base=VERMELHO, escuro=VERMELHO_ESC, brilho='
     return t
 
 
+POSSUIDO = [False]  # forma sombria (Possessão): olhos negros com o centro amarelo brilhando
+AMARELO_FURIA = (255, 222, 20, 255)
+AMARELO_NUCLEO = (255, 250, 170, 255)
+
+
+def _carimbo(t, stamp, ox, oy):
+    """Carimba o olho; na Possessão troca branco por preto e a íris/pupila por amarelo."""
+    if not POSSUIDO[0]:
+        for dx, dy, p in stamp:
+            t.set(ox + dx, oy + dy, p)
+        return
+    xs = [d[0] for d in stamp]
+    ys = [d[1] for d in stamp]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    for dx, dy, p in stamp:
+        borda = dx in (x0, x1) or dy in (y0, y1)
+        if p[:3] in ((255, 255, 255), (195, 195, 195)):
+            c = (8, 4, 8, 255)
+        elif p[:3] == (0, 0, 0):
+            c = (8, 4, 8, 255) if borda else AMARELO_NUCLEO
+        elif p[:3] in ((29, 112, 162), (30, 117, 169)):
+            c = AMARELO_FURIA
+        else:
+            c = p
+        t.set(ox + dx, oy + dy, c)
+
+
 def olhos(t, cx=CX, cy=CY, rx=R, ry=R, olhar=0, tipo='aberto', direcao='baixo', dy_extra=0):
     """Carimba os olhos copiados do IDLE. olhar desloca horizontalmente (virar o corpo)."""
     sx, sy = rx / R, ry / R
@@ -260,8 +287,7 @@ def olhos(t, cx=CX, cy=CY, rx=R, ry=R, olhar=0, tipo='aberto', direcao='baixo', 
         ex, ey = cx + (ex0 + olhar + desl) * sx, cy + ey0 * sy + dy_extra
         ex, ey = int(round(ex)), int(round(ey))
         if tipo == 'aberto':
-            for dx, dy, p in stamp:
-                t.set(ex + dx - ex0, ey + dy - ey0, p)
+            _carimbo(t, stamp, ex - ex0, ey - ey0)
             # pálpebra pesada + sobrancelha inclinada: olhar mais sério/adulto
             esq = stamp is OLHO_E
             for k in range(1, 5):
@@ -284,8 +310,7 @@ def olhos(t, cx=CX, cy=CY, rx=R, ry=R, olhar=0, tipo='aberto', direcao='baixo', 
                 t.set(ex + k, ey + 1 + k, PRETO)
                 t.set(ex + 4 - k, ey + 1 + k, PRETO)
         elif tipo == 'bravo':
-            for dx, dy, p in stamp:
-                t.set(ex + dx - ex0, ey + dy - ey0, p)
+            _carimbo(t, stamp, ex - ex0, ey - ey0)
             esq = stamp is OLHO_E
             for k in range(6):
                 yy = ey - 1 + (k // 2 if esq else (5 - k) // 2)

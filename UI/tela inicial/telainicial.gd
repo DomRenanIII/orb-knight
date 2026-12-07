@@ -1,6 +1,6 @@
 extends Control
 ## Tela inicial de ORB OF FURY — atmosfera sombria e épica (God of War / Dark Souls):
-## o Orb sombrio de olhos amarelos num penhasco, a espada envolta em energia roxa, um eclipse,
+## o Orb na forma de Possessão (olhos negros com o centro amarelo) num penhasco, a espada envolta em energia roxa, um eclipse,
 ## ruínas colossais, tempestade com relâmpagos, cinzas caindo e brasas subindo.
 ## Como em Dark Souls: primeiro "Pressione qualquer tecla", depois o menu aparece.
 
@@ -216,7 +216,7 @@ func _rolante(caminho: String, vel: float, y: float, parallax: float, cor := Col
 
 func _criar_heroi() -> void:
 	# brilho roxo da lâmina (aditivo, pulsa)
-	_aura = _brilho(Vector2(1090, 360), 360.0, Color(0.6, 0.25, 1.0, 0.55))
+	_aura = _brilho(Vector2(832, 368), 340.0, Color(0.6, 0.25, 1.0, 0.55))
 	_camadas_parallax.append([_aura, 0.03])
 	_heroi = AnimatedSprite2D.new()
 	_heroi.sprite_frames = Quadros.tira(P + "heroi.png", Vector2i(128, 128), 8.0, true)
@@ -227,18 +227,17 @@ func _criar_heroi() -> void:
 	_heroi.play("default")
 	_cena.add_child(_heroi)
 	_camadas_parallax.append([_heroi, 0.03])
-	for p in [Vector2(892, 452), Vector2(964, 452)]:
+	for p in [Vector2(930, 446), Vector2(1010, 446)]:
 		var o := _brilho(p, 70.0, Color(1.0, 0.75, 0.2, 0.8))
 		_olhos.append(o)
 		_camadas_parallax.append([o, 0.03])
 	# faíscas roxas saindo da lâmina
 	var f := CPUParticles2D.new()
-	f.position = Vector2(1090, 360)
+	f.position = Vector2(832, 368)
 	f.amount = 46
 	f.lifetime = 1.6
 	f.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	f.emission_rect_extents = Vector2(60, 110)
-	f.rotation = deg_to_rad(28)
+	f.emission_rect_extents = Vector2(26, 110)
 	f.direction = Vector2(0, -1)
 	f.spread = 35.0
 	f.gravity = Vector2(0, -40)

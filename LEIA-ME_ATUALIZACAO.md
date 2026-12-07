@@ -1,3 +1,98 @@
+# Orb of Fury: atualização 5
+
+## Forma sombria: a POSSESSÃO
+- O Orb continua vermelho, mas os olhos ficam negros com o centro amarelo brilhando, como no desenho de
+  referência, e ele ganha um contorno roxo pulsando, uma aura e uma luz roxa. Não tem a segunda mão.
+- **Como usar:** a barra de **FÚRIA** (embaixo do fôlego) enche quando você bate e quando apanha. Com ela cheia,
+  aperte **Q**.
+- **Efeitos:** +50% de dano, menos dano recebido, roubo de vida e mais velocidade por ~10 segundos.
+- **Momento da história:** na primeira vez que o Orb quase morre lutando contra um grande inimigo, o Eclipse dentro
+  dele desperta e o possui à força. A partir daí, a Possessão fica aprendida.
+- A tela inicial agora mostra o Orb nessa forma.
+
+## Monstros humanoides
+- O Zumbi, o Esqueleto e a Criatura Sombria agora têm corpo humano: cabeça, tronco, braços e pernas,
+  andando nas 4 direções e atacando virados para você. Os chefes Ossian e A Fome Sem Rosto também.
+- Detalhes:
+  - Zumbi: roupa rasgada, costelas e sangue seco;
+  - Esqueleto: costelas, elmo amassado, escudo e espada enferrujada;
+  - Criatura Sombria: alta, com garras longas e três olhos roxos;
+  - Ossian: coroa, capa real e espadão;
+  - A Fome Sem Rosto: uma bocarra no peito.
+
+## Mapa maior e cheio de coisas para fazer
+O mundo ficou 50% mais alto, com estrada de terra, mais inimigos, mais recursos, flores, arbustos e pedras.
+Também tem baús escondidos: 3 por região.
+- **Vila de Cinzas:**
+  - mercado com a comerciante **Ysolde**;
+  - mesa de alquimia, bancada, poço e lampiões;
+  - a **forja** do Doran;
+  - a **Pedreira** (pedra e ferro);
+  - cemitério.
+- **Bosque:**
+  - **acampamento dos lenhadores**, com tendas, fogueira, o comerciante **Andarilho**, bancada e alquimia;
+  - um campo de ervas e cogumelos.
+- **Minas:**
+  - **acampamento mineiro**, com o comerciante **Gaspar**, forja e bancada;
+  - o **Veio Profundo**, cheio de cristal e ferro.
+- **Catedral:** o comerciante **Penitente**, que vende as peças mais raras, e o cemitério dos fiéis.
+
+**Craft nas bancadas:** no Modo História, só dá para criar itens perto de uma bancada (aperte E nela).
+- **Forja:** armas e armaduras.
+- **Mesa de Alquimia:** frascos, cintos e anéis.
+- **Bancada de Trabalho:** ferramentas e couro.
+- O guerreiro e o mago fazem peças diferentes.
+
+**Comerciantes:**
+- Vendem materiais, recargas de frasco, Fragmentos de Frasco e peças de equipamento.
+- Algumas mercadorias têm estoque limitado.
+- A loja mostra a comparação com a peça que você está usando.
+
+## Árvore de habilidades (estilo God of War Ragnarök)
+- Cada classe tem **3 árvores em abas**:
+  - Guerreiro: Lâmina, Guarda e Fúria;
+  - Mago: Fogo, Gelo e Arcano, e Fúria.
+- Os nós são ligados por linhas e só abrem depois do anterior. Alguns pedem um **nível mínimo**.
+- Cada nó tem até **3 graus de Maestria**.
+- Há um painel lateral com descrição, requisitos e custo.
+
+## Equipamento (estilo God of War + Dark Souls)
+- **Espaços:** Arma, Peitoral, Braçadeiras, Cinturão, Amuleto e 2 Anéis.
+- **Raridades:** Comum, Raro, Épico e Lendário.
+- **Atributos de combate** (como no God of War): Força, Rúnico, Defesa, Vitalidade, Sorte e Recarga.
+  Passar o mouse numa peça mostra a comparação (+ verde / − vermelho).
+- **Atributos de alma** (como no Dark Souls): Vigor, Fôlego, Força, Arcano e Sorte.
+  - Sobem no **altar** com Essência: escolha **Fortalecer a alma**.
+  - Cada nível custa mais que o anterior.
+- **De onde vêm as peças:** baús, chefes, comerciantes e bancadas.
+  - As relíquias das masmorras viraram amuletos lendários: Coroa de Ossian e Emblema da Fúria.
+- Saves antigos são convertidos: a couraça, o manto, o amuleto e as botas viram peças.
+
+## Controles novos
+| Tecla | Ação |
+|---|---|
+| Q | Possessão (com a barra de Fúria cheia) |
+| E | Também usa bancadas, fala com comerciantes e abre baús |
+| TAB | Menu: Habilidades, Equipamento, Forja e Craft, Bestiário, Controles |
+
+## Para quem mexe no código
+- **Arte:**
+  - `_ferramentas_arte/humanos.py`: monstros e NPCs humanoides;
+  - `furia_jogador.py`: forma de Possessão;
+  - `mundo_v5.py`: bancadas, barracas e estrada;
+  - `icones_v5.py`: ícones das peças e da Fúria.
+- **Sistemas:**
+  - `jogo/equipamento.gd`: peças, atributos e Fortalecer;
+  - `jogo/habilidades.gd`: árvore com graus;
+  - `jogo/receitas.gd`: craft por bancada.
+- **Telas:**
+  - `UI/arvore_ui.gd`: árvore de habilidades;
+  - `UI/equipamento_ui.gd`: equipamento;
+  - `UI/comerciante.gd`: comerciantes;
+  - `UI/fortalecer.gd`: Fortalecer a alma.
+
+---
+
 # Orb of Fury: O Último Fragmento (atualização 4)
 
 O jogo agora se chama **Orb of Fury** e aparece com esse nome na janela e na tela inicial.

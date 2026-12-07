@@ -21,7 +21,7 @@ const DEFS := {
 		"nome": "Catacumbas de Vael", "sub": "onde os mortos não descansam", "tema": 0,
 		"inimigos": ["zumbi", "zumbi", "esqueleto", "esqueleto", "slime"], "nivel": 3,
 		"chefe": "rei_ossudo", "salas": 7, "reliquia": "coroa_ossian",
-		"reliquia_nome": "Coroa de Ossian", "reliquia_desc": "+40 de vida máxima e 5% menos dano recebido",
+		"reliquia_nome": "Coroa de Ossian", "reliquia_desc": "Amuleto lendário: Vitalidade +20, Defesa +10, Força +6",
 		"luz": Color(1.0, 0.6, 0.35), "ambiente": Color(0.40, 0.34, 0.38), "particula": Color(1.0, 0.75, 0.5, 0.5),
 		"intro": [["narrador", "Aqui embaixo, Ossian ainda se acha rei. Os súditos dele não têm mais carne, mas obedecem."]],
 		"chefe_fala": [["narrador", "Uma coroa de ferro sobre um crânio. O Rei Sem Carne se levanta do trono de ossos."],
@@ -31,7 +31,7 @@ const DEFS := {
 		"nome": "O Poço Sem Fundo", "sub": "a escuridão tem fome", "tema": 1,
 		"inimigos": ["sombra", "sombra", "esqueleto", "zumbi", "espectro"], "nivel": 5,
 		"chefe": "devorador", "salas": 8, "reliquia": "lamina_furia",
-		"reliquia_nome": "Lâmina da Fúria", "reliquia_desc": "+3 de dano, roubo de vida e golpes envoltos em energia roxa",
+		"reliquia_nome": "Emblema da Fúria", "reliquia_desc": "Amuleto lendário: Força e Rúnico +12, roubo de vida e golpes roxos",
 		"luz": Color(0.7, 0.45, 1.0), "ambiente": Color(0.28, 0.24, 0.38), "particula": Color(0.75, 0.5, 1.0, 0.6),
 		"intro": [["narrador", "Os mineiros cavaram fundo demais. O que encontraram não tinha rosto — só fome."]],
 		"chefe_fala": [["narrador", "A escuridão se dobra sobre si mesma. Uma boca se abre onde deveria haver um rosto."]],
@@ -620,15 +620,22 @@ func abrir_bau(b: Interagivel) -> void:
 		Jogo.ganhar_recurso(rec, q)
 		linhas.append("+%d %s" % [q, rec])
 	var titulo := "BAÚ ABERTO"
-	if salas[sala]["tipo"] == "chefe" and defs["reliquia"] != "" and not Jogo.feitos.has(defs["reliquia"]):
-		Jogo.feitos[defs["reliquia"]] = true
+	if salas[sala]["tipo"] == "chefe" and defs["reliquia"] != "" and not Jogo.inventario.has(defs["reliquia"]):
+		Equip.ganhar(defs["reliquia"])
 		titulo = defs["reliquia_nome"].to_upper()
 		linhas = [defs["reliquia_desc"]] + linhas
 		knight.pontos += 2
 		knight.atributos_atualizados.emit()
 		linhas.append("+2 pontos de habilidade")
 		knight.recalcular_mods()
-	elif especial or rng.randf() < 0.25:
+	if rng.randf() < (0.6 if especial else 0.3):
+		var pecas := Equip.ITENS.keys().filter(func(k): return not k.begins_with("espada") and not k.begins_with("cajado") \
+			and Equip.item(k)["raridade"] != "lendario" and not Jogo.inventario.has(k))
+		if pecas.size():
+			var pid: String = pecas[rng.randi() % pecas.size()]
+			Equip.ganhar(pid)
+			linhas.append("Peça: " + Equip.item(pid)["nome"])
+	if especial or rng.randf() < 0.25:
 		if Jogo.modo == "historia" and especial and Jogo.frascos_max < 7:
 			Jogo.frascos_max += 1
 			linhas.append("Fragmento de Frasco: +1 Frasco Rubro")

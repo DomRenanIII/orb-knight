@@ -118,7 +118,7 @@ func _espera(t: float) -> void:
 func _salto(alvo) -> void:
 	var destino: Vector2 = alvo.global_position
 	_aviso_em(destino + Vector2(0, 10), 2.4, 0.8)
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.35)
 	var inicio := global_position
@@ -133,7 +133,7 @@ func _salto(alvo) -> void:
 
 
 func _parir() -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.6)
 	for i in 3:
@@ -151,7 +151,7 @@ func _parir() -> void:
 # ------------------------------------------------------------------ Guardião
 func _esmagar_area(alvo) -> void:
 	_aviso_em(global_position + Vector2(0, 20), 3.6, 0.8)
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.8)
 	_atacando = false
@@ -160,7 +160,7 @@ func _esmagar_area(alvo) -> void:
 
 
 func _chuva_de_pedras(alvo) -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	var pontos := []
 	for i in (5 if fase == 1 else 8):
 		var p: Vector2 = alvo.global_position + Vector2(randf_range(-180, 180), randf_range(-140, 140))
@@ -193,7 +193,7 @@ func _investida(alvo) -> void:
 
 # ------------------------------------------------------------------ Bispo
 func _anel_maldicao() -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.5)
 	var n := 10 if fase == 1 else 16
@@ -211,7 +211,7 @@ func _anel_maldicao() -> void:
 
 
 func _invocar() -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.7)
 	for i in (2 if fase == 1 else 3):
@@ -229,7 +229,7 @@ func _raio_eclipse(alvo) -> void:
 	# aviso em linha
 	for k in 8:
 		_aviso_em(global_position + dir * (60.0 + k * 70.0), 1.1, 0.9)
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.9)
 	var linha := Line2D.new()
@@ -263,7 +263,7 @@ func _corte_arco(alvo) -> void:
 	var dir: Vector2 = global_position.direction_to(alvo.global_position)
 	for a in [-0.6, 0.0, 0.6]:
 		_aviso_em(global_position + dir.rotated(a) * 110.0, 1.6, 0.7)
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.7)
 	if _jogador and not _jogador.morto:
@@ -276,7 +276,7 @@ func _corte_arco(alvo) -> void:
 
 
 func _lancas_osso(alvo) -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	var dir: Vector2 = global_position.direction_to(alvo.global_position)
 	var n := 9 if fase == 1 else 13
 	var pontos := []
@@ -320,7 +320,7 @@ func _giro(alvo) -> void:
 
 
 func _chamar(t: String, n: int) -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.6)
 	for i in n:
@@ -351,7 +351,7 @@ func _mergulho(alvo) -> void:
 	global_position = destino
 	_sprite.modulate.a = 1.0
 	collision_layer = Jogo.CAMADA_INIMIGOS
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_impacto(destino, 120.0, dano_contato * 1.4, {"empurrao": 700.0, "maldicao": [1.5, 0.75, 3.0]})
 	var fx := Efeito.criar(get_parent(), "explosao", destino, 3.0, 6)
 	if fx:
@@ -360,7 +360,7 @@ func _mergulho(alvo) -> void:
 
 
 func _anel_tentaculos() -> void:
-	_sprite.play("ataque")
+	tocar_ataque(_jogador)
 	_atacando = true
 	await _espera(0.45)
 	var n := 12 if fase == 1 else 18

@@ -105,6 +105,8 @@ const NOVOS := {
 	},
 }
 
+const HUMANOIDES := ["zumbi", "esqueleto", "sombra", "rei_ossudo", "devorador"]
+
 const CORES_NIVEL := [Color(0.92, 0.92, 0.92), Color(0.5, 0.95, 0.5), Color(0.45, 0.7, 1.0),
 	Color(0.8, 0.5, 1.0), Color(1.0, 0.62, 0.2), Color(1.0, 0.3, 0.3)]
 
@@ -210,6 +212,11 @@ func _ready() -> void:
 		anims["andar"] = ["voar.png", dados["fps"], true]
 	if tipo in ["golem", "espectro", "mae_podre", "guardiao", "bispo", "zumbi", "esqueleto", "sombra", "rei_ossudo", "devorador"]:
 		anims["ataque"] = ["ataque.png", 12.0 if tipo in ["esqueleto", "sombra"] else 10.0, false]
+	var humano: bool = tipo in HUMANOIDES
+	if humano:
+		# humanoides atacam virados para o alvo (4 direções)
+		for d in ["baixo", "cima", "direita", "esquerda"]:
+			anims["ataque_" + d] = ["ataque_%s.png" % d, 12.0, false]
 	if tipo == "zumbi":
 		anims["levantar"] = ["levantar.png", 6.0, false]
 	if tipo == "esqueleto":
@@ -218,6 +225,9 @@ func _ready() -> void:
 	_sprite.sprite_frames = Quadros.criar(dados["pasta"], anims, Vector2i(tq, tq))
 	_sprite.scale = Vector2.ONE * Jogo.ESCALA_PIXEL * esc
 	_sprite.position = Vector2(0, -10 * esc)
+	if humano:
+		# figura em pé: pés perto da colisão
+		_sprite.offset = Vector2(0, -16.0 if tq == 64 else -30.0)
 	_sprite.animation_finished.connect(_animacao_terminou)
 	_sprite.frame_changed.connect(_quadro_mudou)
 	add_child(_sprite)
@@ -541,7 +551,7 @@ func _golpear_jogador() -> void:
 func _iniciar_ataque(alvo) -> void:
 	_atacando = true
 	_alvo_ataque = alvo
-	_sprite.play("ataque")
+	tocar_ataque(alvo)
 	_t_ataque = dados["recarga"]
 	if tipo == "golem":
 		_aviso = Efeito.criar(get_parent(), "aviso", global_position + Vector2(0, 14), 1.25 * dados["escala"], 0)
@@ -553,8 +563,24 @@ func _iniciar_ataque(alvo) -> void:
 		create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.3)
 
 
+## Toca a animação de ataque virada para o alvo (humanoides) ou a única que existir
+func tocar_ataque(alvo = null) -> void:
+	if _sprite.sprite_frames.has_animation("ataque_baixo"):
+		var dir := Vector2.DOWN
+		if alvo != null and is_instance_valid(alvo):
+			dir = global_position.direction_to(alvo.global_position)
+		var nome := "ataque_baixo"
+		if absf(dir.x) > absf(dir.y):
+			nome = "ataque_direita" if dir.x > 0 else "ataque_esquerda"
+		elif dir.y < 0:
+			nome = "ataque_cima"
+		_sprite.play(nome)
+	else:
+		_sprite.play("ataque")
+
+
 func _quadro_mudou() -> void:
-	if not _atacando or _sprite.animation != "ataque":
+	if not _atacando or not String(_sprite.animation).begins_with("ataque"):
 		return
 	var q := _sprite.frame
 	if tipo == "golem" and q == 5:
@@ -742,7 +768,10 @@ func morrer() -> void:
 	if _jogador != null and is_instance_valid(_jogador) and _jogador.has_method("ganhar_xp"):
 		_jogador.ganhar_xp(experiencia)
 	var pai := get_parent()
-	Moeda.soltar_total(pai, global_position, ouro)
+	var bonus := 1.0
+	if _jogador != null and is_instance_valid(_jogador) and "mods" in _jogador:
+		bonus += _jogador.mods.get("essencia", 0.0)
+	Moeda.soltar_total(pai, global_position, int(ouro * bonus))
 	if tipo == "slime_rei":
 		for i in 3:
 			var s := Inimigo.new()
@@ -794,7 +823,7 @@ func _animacao_terminou() -> void:
 	elif a == "dano":
 		_tomando_dano = false
 		_animar(Vector2.DOWN)
-	elif a == "ataque":
+	elif a.begins_with("ataque"):
 		_atacando = false
 		_animar(Vector2.DOWN)
 

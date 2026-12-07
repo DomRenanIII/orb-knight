@@ -47,7 +47,10 @@ var frascos := 3       # Frascos Rubros (cura, tecla F)
 var frascos_max := 3
 var desbloqueios := {} # defesas especiais compradas: "muro": true, "torre_gelo": true...
 var recursos := {"madeira": 0, "pedra": 0, "ferro": 0, "cristal": 0, "erva": 0}
-var feitos := {}       # itens craftados que dão bônus permanente: "picareta", "couraca", "manto", "runa"
+var feitos := {}       # melhorias permanentes: "picareta", "runa"
+var inventario := {}   # peças de equipamento: id -> quantidade (veja Equip)
+var equipado := {}     # espaço -> id da peça
+var atributos := {"vigor": 0, "folego": 0, "forca": 0, "arcano": 0, "sorte": 0} # nível de alma (Dark Souls)
 
 # ---- modo história
 var historia := {}     # flags: falou_maren, chefe_mae, chefe_guardiao, chefe_bispo, altares...
@@ -85,11 +88,15 @@ func nova_partida() -> void:
 	frascos_max = 3
 	desbloqueios = {}
 	feitos = {}
+	inventario = {}
+	equipado = {}
+	atributos = {"vigor": 0, "folego": 0, "forca": 0, "arcano": 0, "sorte": 0}
 	recursos = {"madeira": 10, "pedra": 6, "ferro": 0, "cristal": 0, "erva": 0}
 	if modo == "historia":
 		ouro = 0
 		frascos = 3
 		recursos = {"madeira": 0, "pedra": 0, "ferro": 0, "cristal": 0, "erva": 0}
+	Equip.preparar_inicio()
 	ouro_mudou.emit(ouro)
 	compras_mudaram.emit()
 
@@ -151,6 +158,7 @@ func salvar_historia(jogador) -> void:
 	var d := {
 		"classe": classe, "ouro": ouro, "tier_arma": tier_arma, "itens": itens, "frascos_max": frascos_max,
 		"recursos": recursos, "feitos": feitos, "historia": historia, "altar_atual": altar_atual,
+		"inventario": inventario, "equipado": equipado, "atributos": atributos,
 		"essencia_perdida": essencia_perdida,
 		"mancha": [pos_mancha.x, pos_mancha.y] if pos_mancha != Vector2.INF else [],
 	}
@@ -159,7 +167,7 @@ func salvar_historia(jogador) -> void:
 		d["xp"] = jogador.xp_atual
 		d["xp_nec"] = jogador.xp_necessario
 		d["pontos"] = jogador.pontos
-		d["habilidades"] = jogador.habilidades.keys()
+		d["habilidades"] = jogador.habilidades
 	var f := FileAccess.open(ARQUIVO_SAVE, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(d))
@@ -189,12 +197,19 @@ func carregar_historia() -> bool:
 	for k in d.get("recursos", {}):
 		recursos[k] = int(d["recursos"][k])
 	feitos = d.get("feitos", {})
+	inventario = {}
+	for k in d.get("inventario", {}):
+		inventario[k] = int(d["inventario"][k])
+	equipado = d.get("equipado", {})
+	for k in d.get("atributos", {}):
+		atributos[k] = int(d["atributos"][k])
 	historia = d.get("historia", {})
 	altar_atual = d.get("altar_atual", "altar_vila")
 	essencia_perdida = int(d.get("essencia_perdida", 0))
 	var m: Array = d.get("mancha", [])
 	pos_mancha = Vector2(m[0], m[1]) if m.size() == 2 else Vector2.INF
 	_save_carregado = d
+	Equip.preparar_inicio()
 	return true
 
 
@@ -207,8 +222,13 @@ func aplicar_save_no_jogador(j) -> void:
 	j.xp_atual = int(d.get("xp", 0))
 	j.xp_necessario = int(d.get("xp_nec", 40))
 	j.pontos = int(d.get("pontos", 0))
-	for h in d.get("habilidades", []):
-		j.habilidades[h] = true
+	var hs = d.get("habilidades", [])
+	if typeof(hs) == TYPE_DICTIONARY:
+		for h in hs:
+			j.habilidades[h] = int(hs[h]) if typeof(hs[h]) != TYPE_BOOL else 1
+	else:
+		for h in hs:
+			j.habilidades[h] = 1
 	_save_carregado = {}
 
 
@@ -218,7 +238,7 @@ var transicao := {}
 ## Guarda o progresso do jogador em memória para a próxima cena (masmorras), sem mexer no save.
 func guardar_estado(j) -> void:
 	_save_carregado = {"nivel": j.nivel, "xp": j.xp_atual, "xp_nec": j.xp_necessario, "pontos": j.pontos,
-		"habilidades": j.habilidades.keys()}
+		"habilidades": j.habilidades.duplicate()}
 	transicao = {"vida": j.vida_atual, "frascos": frascos}
 
 
@@ -348,6 +368,7 @@ func _registrar_controles() -> void:
 	_tecla("dash", [KEY_SHIFT, KEY_L])
 	_tecla("interagir", [KEY_E])
 	_tecla("pocao", [KEY_F])
+	_tecla("furia", [KEY_Q])
 	_tecla("menu", [KEY_TAB, KEY_I])
 	_tecla("cancelar", [KEY_ESCAPE])
 	_tecla("comecar_onda", [KEY_SPACE])

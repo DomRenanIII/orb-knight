@@ -29,6 +29,9 @@ var _barra_castelo: TextureProgressBar
 var _lbl_ouro: Label
 var _lbl_pocoes: Label
 var _folego: TextureProgressBar
+var _furia_fundo: ColorRect
+var _furia_barra: ColorRect
+var _furia_txt: Label
 var _lbl_interacao: Label
 var _lbl_recursos := {}
 var _chefe_caixa: Control
@@ -81,6 +84,9 @@ func _ready() -> void:
 	player.atributos_atualizados.connect(_atualizar_pontos)
 	player.status_mudou.connect(_atualizar_status)
 	player.estamina_mudou.connect(func(a, m): _folego.value = 100.0 * a / m)
+	player.furia_mudou.connect(_atualizar_furia)
+	player.atributos_atualizados.connect(func(): _atualizar_furia(player.furia, player.possuido))
+	_atualizar_furia.call_deferred(0.0, false)
 	player.interacao_mudou.connect(func(t): _lbl_interacao.text = t)
 	Jogo.recursos_mudaram.connect(_atualizar_recursos)
 	_atualizar_recursos()
@@ -484,6 +490,17 @@ func _custo_curto(custo: Dictionary) -> String:
 	return " ".join(p)
 
 
+func _atualizar_furia(valor: float, possuido: bool) -> void:
+	if _furia_fundo == null or player == null:
+		return
+	_furia_fundo.visible = player.mods.get("furia", 0.0) > 0.0 or Jogo.historia.get("despertou", false)
+	_furia_barra.size.x = (60 * ESC - 4) * clampf(valor / 100.0, 0.0, 1.0)
+	var cheia := valor >= 100.0 or possuido
+	_furia_barra.color = Color(0.85, 0.45, 1.0) if cheia else Color(0.55, 0.22, 0.88)
+	_furia_txt.text = "POSSUÍDO" if possuido else ("FÚRIA · Q" if valor >= 100.0 else "FÚRIA")
+	_furia_txt.modulate.a = 0.6 + 0.4 * float(cheia)
+
+
 func _montar_v3() -> void:
 	var fundo := ColorRect.new()
 	fundo.color = Color(0.06, 0.04, 0.03, 0.9)
@@ -495,6 +512,22 @@ func _montar_v3() -> void:
 	_folego.position = fundo.position + Vector2(3, 2)
 	_folego.scale = Vector2(ESC, ESC * 0.4)
 	raiz.add_child(_folego)
+	# barra de FÚRIA (Possessão)
+	_furia_fundo = ColorRect.new()
+	_furia_fundo.color = Color(0.05, 0.02, 0.07, 0.92)
+	_furia_fundo.position = fundo.position + Vector2(0, 3 * ESC + 5)
+	_furia_fundo.size = Vector2(60 * ESC, 2 * ESC + 2)
+	_furia_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(_furia_fundo)
+	_furia_barra = ColorRect.new()
+	_furia_barra.color = Color(0.6, 0.25, 0.95)
+	_furia_barra.position = Vector2(2, 2)
+	_furia_barra.size = Vector2(0, 2 * ESC - 2)
+	_furia_fundo.add_child(_furia_barra)
+	_furia_txt = Jogo.rotulo("FÚRIA · Q", 13, Color(0.82, 0.65, 1.0), Jogo.FONTE_BOTAO)
+	_furia_txt.position = Vector2(60 * ESC + 8, -4)
+	_furia_fundo.add_child(_furia_txt)
+	_furia_fundo.visible = false
 	var caixa := HBoxContainer.new()
 	caixa.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	caixa.position = Vector2(-470, 150)

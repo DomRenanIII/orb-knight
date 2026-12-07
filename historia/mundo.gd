@@ -9,7 +9,7 @@ extends Node2D
 signal mapa_carregado
 
 const LARG_ZONA := 2400.0
-const ALTURA := 800.0 # o mundo vai de -800 a 800 em y
+const ALTURA := 1200.0 # o mundo vai de -1200 a 1200 em y (mapa amplo)
 const ZONAS := ["vila", "bosque", "minas", "catedral"]
 
 const AMBIENTE := {
@@ -48,10 +48,10 @@ const HORDA := {
 }
 
 const RECURSOS := {
-	"vila": {"arvore": 22, "rocha": 12, "erva": 10},
-	"bosque": {"arvore": 30, "erva": 16, "cristal": 4, "rocha": 6},
-	"minas": {"rocha": 16, "ferro": 16, "cristal": 8},
-	"catedral": {"cristal": 9, "ferro": 6},
+	"vila": {"arvore": 34, "rocha": 16, "erva": 16, "ferro": 4},
+	"bosque": {"arvore": 46, "erva": 24, "cristal": 6, "rocha": 9},
+	"minas": {"rocha": 22, "ferro": 22, "cristal": 12},
+	"catedral": {"cristal": 14, "ferro": 9, "erva": 6},
 }
 
 # entradas das masmorras (dungeons) no mundo
@@ -104,14 +104,17 @@ func _ready() -> void:
 	for m in ENTRADAS:
 		_ocupar(ENTRADAS[m], 170)
 		Interagivel.criar(self, "entrada", m, ENTRADAS[m])
+	_criar_pois()
 	_criar_vila()
 	_criar_bosque()
 	_criar_minas()
 	_criar_catedral()
 	for n in NOTAS_POS:
 		Interagivel.criar(self, "nota", n, NOTAS_POS[n])
+	_baus()
 	for i in ZONAS.size():
 		_povoar(i)
+		_decorar(i)
 	_criar_chefes()
 	if Jogo.pos_mancha != Vector2.INF and Jogo.essencia_perdida > 0:
 		Interagivel.criar(self, "mancha", "", Jogo.pos_mancha)
@@ -179,6 +182,7 @@ func _criar_chao() -> void:
 		s.z_index = -10
 		add_child(s)
 	# estrada de terra batida atravessando a vila e o bosque, tapete na catedral, trilhos na mina
+	_faixa("res://historia/arte/v5/estrada.png", Rect2(0, -42, 7250, 84), -9)
 	_faixa("res://historia/arte/tapete.png", Rect2(7300, -48, 2300, 96), -9)
 	_faixa("res://historia/arte/trilho.png", Rect2(4800, -230, 2400, 42), -9)
 	_faixa("res://historia/arte/trilho.png", Rect2(4800, 250, 2400, 42), -9)
@@ -340,6 +344,174 @@ func _espalhar(zona: int, arq: String, tam: Vector2i, qtd: int, raio := 14.0, fp
 
 
 # ------------------------------------------------------------------ regiões
+# ================================================================== lugares para fazer coisas
+## Vilarejos, mercados, forjas, acampamentos, pedreiras e veios: comerciantes, bancadas de craft
+## e áreas de mineração concentrada.
+func _poi(arq: String, tam: Vector2i, pos: Vector2, raio := 18.0, fps := 0.0, variante := -1) -> void:
+	_prop("res://historia/arte/v5/" + arq, tam, pos, raio, fps, variante)
+
+
+func _estacao(id: String, pos: Vector2) -> void:
+	Interagivel.criar(self, "estacao", id, pos)
+	_ocupar(pos, 70)
+
+
+func _mercador(id: String, pos: Vector2) -> void:
+	Interagivel.criar(self, "mercador", id, pos)
+	_ocupar(pos, 60)
+
+
+func _veio(tipos: Array, centro: Vector2, raio: float, n: int) -> void:
+	for k in n:
+		for t in 12:
+			var p := centro + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(20, raio)
+			if _livre(p, 34):
+				var r := Recurso.new()
+				r.tipo = tipos[k % tipos.size()]
+				r.tempo_renascer = 0.0
+				r.position = p
+				add_child(r)
+				_ocupar(p, 26)
+				break
+
+
+func _criar_pois() -> void:
+	# ---- VILA DE CINZAS: praça do mercado, forja do Doran, pedreira e cemitério
+	var praca := Vector2(1180, -430)
+	_poi("barraca.png", Vector2i(88, 76), praca + Vector2(0, -40), 40.0, 0.0, 0)
+	_mercador("ysolde", praca + Vector2(0, 30))
+	_estacao("alquimia", praca + Vector2(190, -20))
+	_estacao("bancada", praca + Vector2(-200, 10))
+	_poi("poco.png", Vector2i(48, 52), praca + Vector2(-80, 150), 26.0)
+	_poi("caixotes.png", Vector2i(40, 36), praca + Vector2(110, -70), 18.0)
+	_poi("barril.png", Vector2i(24, 32), praca + Vector2(140, -60), 10.0)
+	_poi("barril.png", Vector2i(24, 32), praca + Vector2(-120, -60), 10.0)
+	_ocupar(praca, 260)
+	_estacao("bigorna", Vector2(930, 250))
+	_poi("toras.png", Vector2i(56, 36), Vector2(1010, 330), 20.0)
+	_poi("caixotes.png", Vector2i(40, 36), Vector2(720, 320), 18.0)
+	for x in [300.0, 800.0, 1300.0, 1800.0, 2250.0]:
+		_poi("lampiao.png", Vector2i(16, 52), Vector2(x, -80), 6.0, 2.0)
+		_luz(Vector2(x + 10, -110), Color(1.0, 0.7, 0.4), 0.7, 1.8)
+	var pedreira := Vector2(560, -920)
+	_poi("placa.png", Vector2i(32, 40), pedreira + Vector2(220, 180), 8.0)
+	_poi("caixotes.png", Vector2i(40, 36), pedreira + Vector2(-200, 120), 18.0)
+	_veio(["rocha", "rocha", "ferro"], pedreira, 230.0, 14)
+	for k in 6:
+		_poi("cerca.png", Vector2i(56, 28), Vector2(1550 + k * 96, 600), 0.0)
+	# ---- BOSQUE: acampamento dos lenhadores, jardim de ervas e cogumelos
+	var acamp := Vector2(3150, -720)
+	_poi("tenda.png", Vector2i(72, 60), acamp + Vector2(-130, -60), 34.0, 0.0, 0)
+	_poi("tenda.png", Vector2i(72, 60), acamp + Vector2(120, -80), 34.0, 0.0, 1)
+	_prop("res://historia/arte/fogueira.png", Vector2i(40, 40), acamp + Vector2(0, 40), 16.0, 10.0)
+	_luz(acamp + Vector2(0, 20), Color(1.0, 0.55, 0.25), 1.0, 3.0)
+	_mercador("andarilho", acamp + Vector2(70, 90))
+	_estacao("bancada", acamp + Vector2(-170, 110))
+	_estacao("alquimia", acamp + Vector2(210, 70))
+	for k in 3:
+		_poi("toras.png", Vector2i(56, 36), acamp + Vector2(-300 + k * 70, 200), 20.0)
+	_ocupar(acamp, 240)
+	_veio(["erva", "erva", "arvore"], Vector2(2900, 820), 260.0, 14)
+	for k in 14:
+		var p := _ponto(1, 100, 10)
+		if p != Vector2.INF:
+			_poi("cogumelos.png", Vector2i(20, 16), p, 0.0)
+	# ---- MINAS: acampamento mineiro (forja + Gaspar) e o Veio Profundo
+	var mina := Vector2(5450, 720)
+	_poi("tenda.png", Vector2i(72, 60), mina + Vector2(-160, -40), 34.0, 0.0, 1)
+	_poi("tenda.png", Vector2i(72, 60), mina + Vector2(170, -60), 34.0, 0.0, 0)
+	_mercador("gaspar", mina + Vector2(0, -20))
+	_estacao("bigorna", mina + Vector2(-60, 140))
+	_estacao("bancada", mina + Vector2(120, 130))
+	_poi("caixotes.png", Vector2i(40, 36), mina + Vector2(260, 60), 18.0)
+	_poi("barril.png", Vector2i(24, 32), mina + Vector2(-260, 70), 10.0)
+	_prop("res://historia/arte/carrinho.png", Vector2i(48, 40), mina + Vector2(-240, 170), 18.0)
+	for k in 3:
+		_poi("lampiao.png", Vector2i(16, 52), mina + Vector2(-200 + k * 200, 250), 6.0, 2.0)
+	_luz(mina, Color(1.0, 0.7, 0.4), 0.9, 4.0)
+	_ocupar(mina, 280)
+	var veio := Vector2(6600, -900)
+	_veio(["cristal", "ferro", "cristal", "rocha"], veio, 280.0, 18)
+	for k in 4:
+		_luz(veio + Vector2.from_angle(k * 1.6) * 150.0, Color(0.5, 0.75, 1.0), 0.7, 2.4)
+	# ---- CATEDRAL: o Penitente e o cemitério dos fiéis
+	_mercador("penitente", Vector2(7720, 420))
+	_prop("res://historia/arte/candelabro.png", Vector2i(24, 56), Vector2(7650, 400), 8.0, 8.0)
+	_prop("res://historia/arte/candelabro.png", Vector2i(24, 56), Vector2(7790, 400), 8.0, 8.0)
+	_luz(Vector2(7720, 360), Color(1.0, 0.5, 0.4), 0.8, 2.4)
+	_ocupar(Vector2(7720, 420), 120)
+	for k in 18:
+		var p := Vector2(8000 + (k % 6) * 140, 760 + (k / 6) * 130) + Vector2(rng.randf_range(-20, 20), rng.randf_range(-10, 10))
+		_prop("res://historia/arte/tumulo.png", Vector2i(32, 40), p, 10.0)
+
+
+## Baús escondidos pelo mapa (3 por região): Essência, materiais e, às vezes, peças de equipamento
+func _baus() -> void:
+	for i in ZONAS.size():
+		for k in 3:
+			var p := _ponto(i, 200, 40)
+			if p != Vector2.INF:
+				var b := Interagivel.criar(self, "bau", "mundo_%d_%d" % [i, k], p)
+				b.set_meta("zona", i)
+				_ocupar(p, 40)
+
+
+func abrir_bau(b: Interagivel) -> void:
+	Jogo.historia["bau_" + b.id] = true
+	var z: int = b.get_meta("zona", 0)
+	var ouro := 40 + z * 60 + rng.randi() % 40
+	Jogo.ganhar_ouro(ouro)
+	var linhas := ["+%d %s" % [ouro, Jogo.nome_moeda()]]
+	var rec: String = [["madeira", "pedra"], ["erva", "madeira"], ["ferro", "cristal"], ["cristal", "ferro"]][z][randi() % 2]
+	var q := 3 + randi() % 4
+	Jogo.ganhar_recurso(rec, q)
+	linhas.append("+%d %s" % [q, rec])
+	var raridades: Array = [["comum"], ["comum", "raro"], ["raro"], ["raro", "epico"]][z]
+	var pecas := Equip.ITENS.keys().filter(func(k): return Equip.item(k)["raridade"] in raridades \
+		and not Jogo.inventario.has(k) and not k.begins_with("espada") and not k.begins_with("cajado"))
+	if pecas.size() and randf() < 0.7:
+		var pid: String = pecas[randi() % pecas.size()]
+		Equip.ganhar(pid)
+		linhas.append("Peça: " + Equip.item(pid)["nome"])
+	Efeito.criar(self, "nova_gelo", b.global_position, 0.8, 6)
+	hud.mostrar_regiao("BAÚ ABERTO", "  ·  ".join(linhas))
+	Jogo.salvar_historia(knight)
+
+
+## Grama, flores, arbustos, pedrinhas: o chão nunca fica vazio
+func _decorar(i: int) -> void:
+	var zona: String = ZONAS[i]
+	var flores: int = {"vila": 40, "bosque": 70, "minas": 6, "catedral": 10}[zona]
+	var arbustos: int = {"vila": 30, "bosque": 50, "minas": 6, "catedral": 12}[zona]
+	var pedras: int = {"vila": 20, "bosque": 18, "minas": 50, "catedral": 30}[zona]
+	for k in flores:
+		var p := Vector2(rng.randf_range(i * LARG_ZONA + 40, (i + 1) * LARG_ZONA - 40), rng.randf_range(-ALTURA + 40, ALTURA - 40))
+		var f := _animado("res://mapa1/novo/flor%d.png" % rng.randi_range(0, 3), Vector2i(16, 20), p, Vector2(0, -9))
+		f.z_index = -1
+	for k in arbustos:
+		var p := _ponto(i, 60, 20)
+		if p != Vector2.INF:
+			_animado("res://mapa1/novo/arbusto.png", Vector2i(40, 28), p, Vector2(0, -10))
+	for k in pedras:
+		var p := _ponto(i, 60, 16)
+		if p != Vector2.INF:
+			_prop("res://mapa1/novo/pedra%d.png" % rng.randi_range(0, 1), Vector2i(40, 32), p, 0.0)
+
+
+func _animado(arq: String, tam: Vector2i, p: Vector2, desloc: Vector2) -> AnimatedSprite2D:
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = Quadros.tira(arq, tam, 3.5, true)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.scale = Vector2.ONE * Jogo.ESCALA_PIXEL
+	s.offset = desloc
+	s.position = p
+	s.speed_scale = rng.randf_range(0.7, 1.2)
+	add_child(s)
+	s.play("default")
+	s.frame = rng.randi() % s.sprite_frames.get_frame_count("default")
+	return s
+
+
 func _criar_vila() -> void:
 	var A := "res://historia/arte/"
 	var fog: Vector2 = ALTARES["altar_vila"] + Vector2(150, 40)
@@ -409,7 +581,7 @@ func _povoar(i: int) -> void:
 			add_child(r)
 			_ocupar(p, 26)
 	for h in HORDA[zona]:
-		for k in h[2]:
+		for k in int(h[2] * 1.4):
 			var p := _ponto(i, 150, 30)
 			if p == Vector2.INF or (i == 0 and p.x < 900):
 				continue
@@ -601,8 +773,8 @@ func conversar(id: String) -> void:
 	await Dialogo.obter(get_tree()).falar(Roteiro.falas(chave))
 	if id == "doran":
 		var m = get_node_or_null("MenuJogo")
-		if m and m.has_method("abrir"):
-			m.abrir(1)
+		if m and m.has_method("abrir_estacao"):
+			m.abrir_estacao("bigorna")
 
 
 func entrar_masmorra(id: String) -> void:
@@ -630,6 +802,14 @@ func usar_altar(id: String, altar: Node, jogador) -> void:
 		altar.queue_free()
 		novo.modulate.a = 0.0
 		create_tween().tween_property(novo, "modulate:a", 1.0, 0.6)
+		return
+	# menu do altar (como a fogueira de Dark Souls)
+	var op: int = await Dialogo.obter(get_tree()).escolher(["Descansar", "Fortalecer a alma (%s: %d)" % [Jogo.nome_moeda(), Jogo.ouro], "Sair"])
+	if op == 1:
+		var f := Fortalecer.abrir(get_tree())
+		await f.fechado
+		return
+	if op != 0:
 		return
 	# descansar
 	_encerrando = true

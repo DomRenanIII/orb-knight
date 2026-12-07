@@ -37,7 +37,17 @@ var nivel := 1
 var xp_atual := 0
 var xp_necessario := 40
 var pontos := 0
-var habilidades := {} # id -> true
+var habilidades := {} # id -> grau (1..3)
+var stats := {}       # Força, Rúnico, Defesa, Vitalidade, Sorte, Recarga (equipamento + alma)
+
+# POSSESSÃO (forma sombria): a barra de Fúria enche lutando; cheia, Q transforma o Orb
+signal furia_mudou(valor, possuido)
+var furia := 0.0
+var possuido := false
+var _t_possessao := 0.0
+var _dur_possessao := 10.0
+var _aura: CPUParticles2D
+var _luz_furia: PointLight2D
 var mods := {}        # soma dos efeitos das habilidades e itens
 var _ja_reviveu := false
 
@@ -105,6 +115,8 @@ func _ready() -> void:
 
 func montar_animacoes() -> void:
 	var pasta := Jogo.pasta_sprites() if Jogo.classe == classe else "res://personagem/orb/" + classe
+	if possuido:
+		pasta = "res://personagem/orb/%s_furia" % classe
 	var cav := classe == "cavaleiro"
 	var anims := {
 		"idle": ["idle.png", 10.0, true],
@@ -140,39 +152,36 @@ func _emitir_tudo() -> void:
 func recalcular_mods() -> void:
 	var antes_vida := vida_maxima
 	mods = {}
+	# árvore de habilidades: cada grau soma o efeito de novo
 	for id in habilidades:
 		var d := Habilidades.dados(classe, id)
+		var g := Habilidades.grau(habilidades, id)
 		for k in d.get("efeito", {}):
-			mods[k] = mods.get(k, 0.0) + d["efeito"][k]
-	var arma: Dictionary = Loja.ARMAS[classe][Jogo.tier_arma] if Jogo.classe == classe else Loja.ARMAS[classe][0]
-	mods["dano"] = mods.get("dano", 0.0) + arma.get("dano", 0)
-	mods["alcance"] = arma.get("alcance", 0.0)
-	mods["raio_explosao"] = mods.get("raio_explosao", 0.0) + arma.get("raio_explosao", 0.0)
-	mods["arma_lentidao"] = 1.0 if arma.get("lentidao", false) else 0.0
-	mods["arma_queimar"] = 1.0 if arma.get("queimar", false) else 0.0
-	mods["arma_perfura"] = 1.0 if arma.get("perfura", false) else 0.0
-	if Jogo.itens.has("amuleto"):
-		mods["vida"] = mods.get("vida", 0.0) + 30
-	if Jogo.itens.has("botas"):
-		mods["velocidade"] = 0.12
-	if Jogo.feitos.has("couraca"):
-		mods["reducao"] = mods.get("reducao", 0.0) + 0.15
-	if Jogo.feitos.has("manto"):
-		mods["reducao"] = mods.get("reducao", 0.0) + 0.12
-		mods["regen"] = mods.get("regen", 0.0) + 0.35
-	# relíquias dos chefes das masmorras
-	if Jogo.feitos.has("coroa_ossian"):
-		mods["vida"] = mods.get("vida", 0.0) + 40
-		mods["reducao"] = mods.get("reducao", 0.0) + 0.05
-	if Jogo.feitos.has("lamina_furia"):
-		mods["dano"] = mods.get("dano", 0.0) + 3
-		mods["roubo"] = mods.get("roubo", 0.0) + 0.08
+			mods[k] = mods.get(k, 0.0) + d["efeito"][k] * g
+	# equipamento + atributos de alma (God of War / Dark Souls)
+	var eq := Jogo.equipado if Jogo.classe == classe else {"arma": "espada0" if classe == "cavaleiro" else "cajado0"}
+	var st := Equip.stats_totais(eq)
+	var der := Equip.derivados(st, classe)
+	stats = st
+	mods["dano"] = mods.get("dano", 0.0) + der["dano"]
+	mods["reducao"] = mods.get("reducao", 0.0) + der["reducao"]
+	mods["vida"] = mods.get("vida", 0.0) + der["vida"]
+	mods["critico"] = mods.get("critico", 0.0) + der["critico"]
+	mods["recarga_especial"] = mods.get("recarga_especial", 0.0) + der["recarga"]
+	mods["especial_mult"] = der["especial"]
+	mods["essencia"] = der["essencia"]
+	var ef := Equip.efeitos_totais(eq)
+	for k in ef:
+		mods[k] = mods.get(k, 0.0) + ef[k]
+	estamina_max = 100.0 + mods.get("estamina", 0.0) + int(Jogo.atributos.get("folego", 0)) * 8.0
+	estamina = minf(estamina, estamina_max)
 	var base: Dictionary = CLASSES.get(classe, CLASSES["cavaleiro"])
 	vida_maxima = int(base["vida"] + mods.get("vida", 0.0))
 	if vida_maxima > antes_vida:
 		vida_atual += vida_maxima - antes_vida
 	vida_atual = minf(vida_atual, vida_maxima)
 	vida_atualizada.emit(vida_atual, vida_maxima)
+	estamina_mudou.emit(estamina, estamina_max)
 
 
 func _compras_mudaram() -> void:
@@ -182,19 +191,23 @@ func _compras_mudaram() -> void:
 
 func aprender(id: String) -> bool:
 	var d := Habilidades.dados(classe, id)
-	if d.is_empty() or Habilidades.estado(classe, id, habilidades) != "disponivel":
+	if d.is_empty() or Habilidades.estado(classe, id, habilidades, nivel) != "disponivel":
 		return false
-	if pontos < d["custo"]:
+	var c := Habilidades.custo(classe, id, habilidades)
+	if pontos < c:
 		return false
-	pontos -= d["custo"]
-	habilidades[id] = true
+	pontos -= c
+	habilidades[id] = Habilidades.grau(habilidades, id) + 1
 	recalcular_mods()
 	atributos_atualizados.emit()
 	return true
 
 
 func dano_total() -> int:
-	return dano + int(mods.get("dano", 0.0))
+	var d := float(dano + int(mods.get("dano", 0.0)))
+	if possuido:
+		d *= 1.5 + mods.get("furia_dano", 0.0)
+	return int(round(d))
 
 
 func _mult_recarga() -> float:
@@ -220,11 +233,12 @@ func _aplicar_golpe(alvo, valor: int, origem: Vector2) -> void:
 	if mods.get("arma_queimar", 0.0) > 0.0:
 		efeitos["queimar"] = 3.0
 	alvo.receber_dano(valor, origem, efeitos)
-	if Jogo.feitos.has("lamina_furia"):
+	if mods.get("golpe_roxo", 0.0) > 0.0 or possuido:
 		var fx := Efeito.criar(get_parent(), "impacto", alvo.global_position + Vector2(randf_range(-8, 8), -10), 1.3, 6)
 		if fx:
 			fx.modulate = Color(0.75, 0.4, 1.6)
-	var roubo: float = mods.get("roubo", 0.0)
+	ganhar_furia(valor * 1.1)
+	var roubo: float = mods.get("roubo", 0.0) + ((0.08 + mods.get("furia_roubo", 0.0)) if possuido else 0.0)
 	if roubo > 0.0:
 		curar(maxf(1.0, valor * roubo), false)
 
@@ -251,6 +265,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		rolar()
 	elif event.is_action_pressed("pocao"):
 		usar_pocao()
+	elif event.is_action_pressed("furia"):
+		possuir()
 
 
 # ------------------------------------------------------------------ movimento
@@ -278,6 +294,12 @@ func _physics_process(delta: float) -> void:
 	if _minerando:
 		_processar_mineracao(delta)
 	_vigiar_travas(delta)
+	if possuido:
+		_t_possessao -= delta
+		furia = maxf(0.0, 100.0 * _t_possessao / _dur_possessao)
+		furia_mudou.emit(furia, true)
+		if _t_possessao <= 0.0:
+			_fim_possessao()
 	if Jogo.em_dialogo:
 		velocity = Vector2.ZERO
 		_rolando = false
@@ -335,7 +357,7 @@ func _physics_process(delta: float) -> void:
 
 
 func fator_velocidade() -> float:
-	var f: float = 1.0 + mods.get("velocidade", 0.0)
+	var f: float = 1.0 + mods.get("velocidade", 0.0) + (0.15 if possuido else 0.0)
 	if status.has("lento"):
 		f *= status["lento"]["fator"]
 	if status.has("maldicao"):
@@ -447,7 +469,7 @@ func usar_pocao() -> void:
 		return
 	Jogo.frascos -= 1
 	Jogo.compras_mudaram.emit()
-	curar(Loja.POCAO_CURA + (10 * Jogo.tier_arma))
+	curar(Loja.POCAO_CURA + mods.get("frasco_cura", 0.0))
 	sprite.modulate = Color(1.4, 0.8, 0.8)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.4)
 	# poção também tira sangramento
@@ -500,7 +522,7 @@ func _giro() -> void:
 		if e.morto:
 			continue
 		if e.global_position.distance_to(global_position) <= raio:
-			_aplicar_golpe(e, _calcular_dano_saida(e) + 1, global_position)
+			_aplicar_golpe(e, int((_calcular_dano_saida(e) + 1) * mods.get("especial_mult", 1.0)), global_position)
 			Efeito.criar(get_parent(), "impacto", e.global_position)
 
 
@@ -525,7 +547,7 @@ func _nova_de_gelo() -> void:
 		if e.morto:
 			continue
 		if e.global_position.distance_to(global_position) <= raio:
-			_aplicar_golpe(e, _calcular_dano_saida(e) + 1, global_position)
+			_aplicar_golpe(e, int((_calcular_dano_saida(e) + 1) * mods.get("especial_mult", 1.0)), global_position)
 			if is_instance_valid(e) and e.has_method("congelar"):
 				e.congelar(2.5 + mods.get("congelar", 0.0))
 
@@ -554,9 +576,15 @@ func receber_ataque(valor: float, origem: Vector2, efeitos := {}) -> int:
 	if morto or _invencivel > 0.0:
 		return 0
 	parar_mineracao()
-	var real := maxf(1.0, valor * (1.0 - minf(mods.get("reducao", 0.0), 0.6)))
+	var red: float = minf(mods.get("reducao", 0.0), 0.6) + (0.25 if possuido else 0.0)
+	var real := maxf(1.0, valor * (1.0 - minf(red, 0.75)))
 	_perder_vida(real, Color(1, 0.35, 0.3))
 	_invencivel = 0.7
+	ganhar_furia(real * 1.6)
+	if possuido and mods.get("inabalavel", 0.0) > 0.0:
+		efeitos = efeitos.duplicate()
+		efeitos.erase("atordoar")
+		efeitos["empurrao"] = 0.0
 	var forca: float = efeitos.get("empurrao", 330.0)
 	if origem != Vector2.INF:
 		_empurrao = origem.direction_to(global_position) * forca
@@ -575,7 +603,8 @@ func receber_ataque(valor: float, origem: Vector2, efeitos := {}) -> int:
 	if vida_atual <= 0.0:
 		morrer()
 		return int(real)
-	if not _atacando and not _usando_especial and not _rolando:
+	_despertar_na_historia()
+	if not _atacando and not _usando_especial and not _rolando and not possuido:
 		_tomando_dano = true
 		sprite.play("dano")
 	return int(real)
@@ -705,6 +734,8 @@ func fracao_especial() -> float:
 
 # ------------------------------------------------------------------ v3: fôlego, rolamento, interação e mineração
 func _gastar_estamina(valor: float) -> bool:
+	if possuido and mods.get("inabalavel", 0.0) > 0.0:
+		return true
 	if estamina < valor * 0.5:
 		Jogo.avisar("Sem fôlego!", 0.6)
 		return false
@@ -732,7 +763,7 @@ func rolar() -> void:
 	_tomando_dano = false
 	var n := sprite.sprite_frames.get_frame_count("rolar")
 	_t_rolar = n / maxf(sprite.sprite_frames.get_animation_speed("rolar"), 1.0) + 0.1
-	_invencivel = maxf(_invencivel, 0.32)
+	_invencivel = maxf(_invencivel, 0.32 + mods.get("iframes", 0.0))
 	sprite.flip_h = _dir_rolagem.x < -0.1
 	sprite.play("rolar")
 	Efeito.criar(get_parent(), "poeira", global_position + Vector2(0, 22), 1.3, 0)
@@ -842,3 +873,136 @@ func _coletar(ganho: Dictionary, pos: Vector2) -> void:
 		Jogo.ganhar_recurso(k, ganho[k])
 		Efeito.numero(get_parent(), "+%d %s" % [ganho[k], k], pos + Vector2(0, -30 - y), Color(0.95, 0.88, 0.6), 14)
 		y += 14.0
+
+
+
+# ------------------------------------------------------------------ POSSESSÃO (forma sombria)
+func ganhar_furia(valor: float) -> void:
+	if possuido or valor <= 0.0:
+		return
+	if mods.get("furia", 0.0) <= 0.0 and not Jogo.historia.get("despertou", false):
+		return
+	var antes := furia
+	furia = minf(100.0, furia + valor * (1.0 + mods.get("furia_ganho", 0.0)))
+	furia_mudou.emit(furia, false)
+	if antes < 100.0 and furia >= 100.0:
+		Jogo.avisar("FÚRIA cheia — aperte Q", 1.8)
+
+
+func possuir(forcado := false) -> void:
+	if possuido or morto:
+		return
+	if not forcado and (furia < 100.0 or mods.get("furia", 0.0) <= 0.0):
+		if mods.get("furia", 0.0) > 0.0:
+			Jogo.avisar("A Fúria ainda não está cheia", 0.8)
+		return
+	possuido = true
+	_dur_possessao = 10.0 + mods.get("furia_tempo", 0.0)
+	_t_possessao = _dur_possessao
+	furia = 100.0
+	montar_animacoes()
+	_sacudir_camera(10.0)
+	_invencivel = maxf(_invencivel, 0.6)
+	var fx := Efeito.criar(get_parent(), "nova_gelo", global_position + Vector2(0, 6), 1.4, 6)
+	if fx:
+		fx.modulate = Color(0.7, 0.3, 1.4)
+	if _aura == null:
+		_aura = CPUParticles2D.new()
+		_aura.amount = 36
+		_aura.lifetime = 0.9
+		_aura.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+		_aura.emission_sphere_radius = 24.0
+		_aura.direction = Vector2(0, -1)
+		_aura.spread = 25.0
+		_aura.gravity = Vector2(0, -60)
+		_aura.initial_velocity_min = 10.0
+		_aura.initial_velocity_max = 40.0
+		_aura.scale_amount_min = 2.0
+		_aura.scale_amount_max = 4.5
+		var g := Gradient.new()
+		g.set_color(0, Color(0.85, 0.6, 1.0, 0.9))
+		g.set_color(1, Color(0.35, 0.05, 0.6, 0.0))
+		_aura.color_ramp = g
+		_aura.position = Vector2(0, -4)
+		_aura.z_index = 2
+		add_child(_aura)
+		_luz_furia = PointLight2D.new()
+		_luz_furia.texture = Interagivel._textura_luz()
+		_luz_furia.color = Color(0.65, 0.3, 1.0)
+		_luz_furia.energy = 1.1
+		_luz_furia.texture_scale = 3.0
+		add_child(_luz_furia)
+	_aura.emitting = true
+	_luz_furia.visible = true
+	sprite.material = _material_furia()
+	# Erupção Sombria
+	if mods.get("furia_onda", 0.0) > 0.0:
+		for e in get_tree().get_nodes_in_group("inimigos"):
+			if not e.morto and e.global_position.distance_to(global_position) < 170.0:
+				e.receber_dano(int(dano_total() * 2), global_position, {})
+	Jogo.avisar("POSSESSÃO", 1.2)
+	furia_mudou.emit(furia, true)
+
+
+func _fim_possessao() -> void:
+	possuido = false
+	furia = 0.0
+	if _aura:
+		_aura.emitting = false
+		_luz_furia.visible = false
+	sprite.material = null
+	montar_animacoes()
+	furia_mudou.emit(0.0, false)
+
+
+static var _mat_furia: ShaderMaterial
+
+
+func _material_furia() -> ShaderMaterial:
+	if _mat_furia:
+		return _mat_furia
+	var sh := Shader.new()
+	sh.code = """
+shader_type canvas_item;
+// contorno roxo pulsando em volta do Orb possuído
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	vec2 px = TEXTURE_PIXEL_SIZE;
+	float a = 0.0;
+	for (int i = -2; i <= 2; i++) {
+		a += texture(TEXTURE, UV + vec2(px.x * float(i), 0)).a + texture(TEXTURE, UV + vec2(0, px.y * float(i))).a;
+	}
+	float pulso = 0.55 + 0.45 * sin(TIME * 7.0);
+	if (c.a < 0.1 && a > 0.0) { c = vec4(0.62, 0.25, 1.0, pulso * 0.9); }
+	COLOR = c;
+}
+"""
+	_mat_furia = ShaderMaterial.new()
+	_mat_furia.shader = sh
+	return _mat_furia
+
+
+## Momento da história: na primeira vez que o Orb quase morre numa luta contra um grande inimigo,
+## o Eclipse dentro dele desperta e o possui à força (e a Possessão fica aprendida).
+func _despertar_na_historia() -> void:
+	if Jogo.modo != "historia" or possuido or Jogo.historia.get("despertou", false):
+		return
+	if vida_atual > vida_maxima * 0.3:
+		return
+	var luta := false
+	for c in get_tree().get_nodes_in_group("chefes"):
+		if c.ativo and not c.morto:
+			luta = true
+	if not luta:
+		return
+	Jogo.historia["despertou"] = true
+	if Habilidades.grau(habilidades, "possessao") == 0:
+		habilidades["possessao"] = 1
+		recalcular_mods()
+	curar(vida_maxima * 0.35, false)
+	possuir(true)
+	var d = get_tree().get_first_node_in_group("dialogo")
+	if d:
+		d.falar([["narrador", "[i]Algo se mexe dentro de você. Seus olhos escurecem.[/i]"],
+			["narrador", '[i]"Ainda não. Você ainda me pertence."[/i]'],
+			["narrador", "A POSSESSÃO despertou. Encha a barra de Fúria lutando e aperte Q."]])

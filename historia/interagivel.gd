@@ -4,7 +4,7 @@ extends StaticBody2D
 ## NPCs (Maren, Doran), altares de brasa (checkpoint), notas de lore e a mancha de Essência.
 ## Masmorras: entrada (no mundo), saída (escada), baú e portal.
 
-@export_enum("npc", "altar", "nota", "mancha", "entrada", "saida", "bau", "portal") var tipo := "npc"
+@export_enum("npc", "altar", "nota", "mancha", "entrada", "saida", "bau", "portal", "mercador", "estacao") var tipo := "npc"
 @export var id := ""
 
 var _sprite: AnimatedSprite2D
@@ -71,6 +71,25 @@ func _ready() -> void:
 			_sprite.offset = Vector2(0, -8)
 			_colisao(14.0)
 			collision_layer = Jogo.CAMADA_CENARIO
+		"mercador":
+			_sprite.sprite_frames = Quadros.tira("res://historia/arte/npcs/%s.png" % id, Vector2i(64, 64), 5.0, true)
+			_sprite.offset = Vector2(0, -22)
+			_colisao(14.0)
+			collision_layer = Jogo.CAMADA_CENARIO
+		"estacao":
+			var tam: Vector2i = {"bigorna": Vector2i(56, 48), "alquimia": Vector2i(56, 44), "bancada": Vector2i(56, 44)}[id]
+			_sprite.sprite_frames = Quadros.tira("res://historia/arte/v5/%s.png" % id, tam, 8.0, true)
+			_sprite.offset = Vector2(0, -tam.y / 2.0 + 4)
+			_colisao(22.0)
+			collision_layer = Jogo.CAMADA_CENARIO
+			if id != "bancada":
+				var lz := PointLight2D.new()
+				lz.texture = _textura_luz()
+				lz.color = Color(1.0, 0.5, 0.25) if id == "bigorna" else Color(0.6, 0.9, 0.6)
+				lz.energy = 0.8
+				lz.texture_scale = 2.0
+				lz.position = Vector2(14, -30)
+				add_child(lz)
 		"portal":
 			_sprite.sprite_frames = Quadros.tira("res://masmorra/arte/portal.png", Vector2i(48, 48), 10.0, true)
 			var lp := PointLight2D.new()
@@ -127,6 +146,10 @@ func texto_interacao() -> String:
 			return "" if aberto() else "E: Abrir o baú"
 		"portal":
 			return "E: Atravessar o portal"
+		"mercador":
+			return "E: Negociar"
+		"estacao":
+			return "E: Usar " + Receitas.ESTACOES[id]["nome"]
 		"npc":
 			return "E: Falar com " + Roteiro.PERSONAGENS[id]["nome"]
 		"altar":
@@ -166,8 +189,16 @@ func interagir(jogador) -> void:
 			if mundo:
 				mundo.entrar_masmorra(id)
 				return
+		"mercador":
+			Comerciante.abrir(get_tree(), id)
+		"estacao":
+			var menu = get_tree().current_scene.get_node_or_null("MenuJogo")
+			if menu:
+				menu.abrir_estacao(id)
 		"saida", "portal", "bau":
 			var m = get_tree().get_first_node_in_group("masmorra")
+			if m == null and tipo == "bau":
+				m = mundo
 			if m:
 				if tipo == "bau":
 					if not aberto():

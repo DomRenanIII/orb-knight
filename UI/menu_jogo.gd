@@ -1,21 +1,22 @@
 extends CanvasLayer
 ## Menu dentro do jogo (TAB). Pausa o jogo. Tudo funciona com o mouse.
-##  - Habilidades: gaste os pontos ganhos com XP na árvore da sua classe
-##  - Loja: gaste ouro em armas, equipamentos e defesas especiais
-##  - Bestiário: o que cada inimigo faz e como ele fica mais forte por nível
-##  - Controles
+##  - Habilidades: árvore no estilo God of War Ragnarök (abas, nós ligados, Maestria, nível mínimo)
+##  - Equipamento: espaços, atributos e comparação no estilo God of War + Dark Souls
+##  - Forja: craft — no modo História só perto de uma bancada (forja, alquimia, bancada de trabalho)
+##  - Loja (modo Defesa), Bestiário e Controles
 
 var player
 var _painel: PanelContainer
 var _abas: TabContainer
-var _arvore: Control
+var _arvore_ui: ArvoreUI
+var _equip_ui: EquipUI
 var _loja: VBoxContainer
-var _lbl_pontos: Label
 var _lbl_ouro: Label
 var _dica: Label
 var _lbl_recursos: Label
 var _craft: VBoxContainer
 var aberto := false
+var estacao := ""   # bancada usada para abrir o menu ("" = nenhuma)
 
 
 func _ready() -> void:
@@ -23,13 +24,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	var fundo := ColorRect.new()
-	fundo.color = Color(0.02, 0.01, 0.01, 0.72)
+	fundo.color = Color(0.02, 0.01, 0.01, 0.78)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
 	_painel = PanelContainer.new()
 	_painel.set_anchors_preset(Control.PRESET_CENTER)
-	_painel.position = Vector2(-560, -320)
-	_painel.size = Vector2(1120, 640)
+	_painel.position = Vector2(-610, -345)
+	_painel.size = Vector2(1220, 690)
 	add_child(_painel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
@@ -46,26 +47,33 @@ func _ready() -> void:
 	fechar.focus_mode = Control.FOCUS_NONE
 	fechar.pressed.connect(fechar_menu)
 	cab.add_child(fechar)
-
 	_lbl_recursos = Jogo.rotulo("", 17, Jogo.COR_LINHO, Jogo.FONTE_BOTAO)
 	v.add_child(_lbl_recursos)
 	_abas = TabContainer.new()
 	_abas.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_abas.focus_mode = Control.FOCUS_NONE
 	v.add_child(_abas)
-	_abas.add_child(_aba_habilidades())
+	_arvore_ui = ArvoreUI.new()
+	_arvore_ui.name = "Habilidades"
+	_arvore_ui.mudou.connect(_atualizar)
+	_abas.add_child(_arvore_ui)
+	_equip_ui = EquipUI.new()
+	_equip_ui.name = "Equipamento"
+	_equip_ui.mudou.connect(_atualizar)
+	_abas.add_child(_equip_ui)
 	_abas.add_child(_aba_craft())
-	_abas.add_child(_aba_loja())
+	if Jogo.modo == "defesa":
+		_abas.add_child(_aba_loja())
 	_abas.add_child(_aba_bestiario())
 	_abas.add_child(_aba_controles())
 	_dica = Jogo.rotulo("", 16, Color(0.85, 0.8, 0.72))
 	_dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_dica.custom_minimum_size = Vector2(0, 44)
+	_dica.custom_minimum_size = Vector2(0, 30)
 	v.add_child(_dica)
 	Jogo.ouro_mudou.connect(func(_o):
-		if aberto: _atualizar())
+		if aberto: _atualizar_topo())
 	Jogo.recursos_mudaram.connect(func():
-		if aberto: _atualizar())
+		if aberto: _atualizar_topo())
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -94,6 +102,8 @@ func abrir(aba := -1) -> void:
 	get_tree().paused = true
 	if aba >= 0:
 		_abas.current_tab = aba
+	_arvore_ui.player = player
+	_equip_ui.player = player
 	_atualizar()
 	_painel.scale = Vector2(0.95, 0.95)
 	_painel.pivot_offset = _painel.size / 2.0
@@ -101,104 +111,35 @@ func abrir(aba := -1) -> void:
 	tw.tween_property(_painel, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+## Aberto por uma bancada do mundo: vai direto para a aba de craft daquela bancada
+func abrir_estacao(id: String) -> void:
+	estacao = id
+	abrir(2)
+
+
 func fechar_menu() -> void:
 	aberto = false
 	visible = false
+	estacao = ""
 	get_tree().paused = false
+
+
+func _atualizar_topo() -> void:
+	_lbl_ouro.text = "%s: %d   " % [Jogo.nome_moeda(), Jogo.ouro]
+	_lbl_recursos.text = "Madeira %d  ·  Pedra %d  ·  Ferro %d  ·  Cristal %d  ·  Erva %d  ·  Frascos %d/%d" % [
+		Jogo.recursos["madeira"], Jogo.recursos["pedra"], Jogo.recursos["ferro"], Jogo.recursos["cristal"],
+		Jogo.recursos["erva"], Jogo.frascos, Jogo.frascos_max]
 
 
 func _atualizar() -> void:
 	if player == null:
 		return
-	_lbl_ouro.text = "%s: %d   " % [Jogo.nome_moeda(), Jogo.ouro]
-	_lbl_recursos.text = "Madeira %d  ·  Pedra %d  ·  Ferro %d  ·  Cristal %d  ·  Erva %d  ·  Frascos %d/%d" % [
-		Jogo.recursos["madeira"], Jogo.recursos["pedra"], Jogo.recursos["ferro"], Jogo.recursos["cristal"],
-		Jogo.recursos["erva"], Jogo.frascos, Jogo.frascos_max]
+	_atualizar_topo()
+	_arvore_ui.atualizar()
+	_equip_ui.atualizar()
 	_montar_craft()
-	_lbl_pontos.text = "Pontos de habilidade: %d   ·   Nível %d   ·   Ganhe XP derrotando inimigos (1 ponto por nível, 2 a cada 5 níveis)" % [player.pontos, player.nivel]
-	_desenhar_arvore()
-	_montar_loja()
-
-
-# ------------------------------------------------------------------ HABILIDADES
-func _aba_habilidades() -> Control:
-	var v := VBoxContainer.new()
-	v.name = "Habilidades"
-	v.add_theme_constant_override("separation", 8)
-	_lbl_pontos = Jogo.rotulo("", 18, Jogo.COR_OURO_CLARO, Jogo.FONTE_BOTAO)
-	v.add_child(_lbl_pontos)
-	_arvore = HBoxContainer.new()
-	_arvore.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_arvore.add_theme_constant_override("separation", 24)
-	_arvore.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(_arvore)
-	return v
-
-
-func _desenhar_arvore() -> void:
-	for c in _arvore.get_children():
-		c.queue_free()
-	for ramo in Habilidades.ramos(player.classe):
-		var col := VBoxContainer.new()
-		col.custom_minimum_size = Vector2(320, 0)
-		col.alignment = BoxContainer.ALIGNMENT_BEGIN
-		col.add_theme_constant_override("separation", 0)
-		_arvore.add_child(col)
-		var nome := Jogo.rotulo(ramo["nome"], 26, ramo["cor"], Jogo.FONTE_TITULO)
-		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		col.add_child(nome)
-		var nos: Array = ramo["nos"]
-		for i in nos.size():
-			if i > 0:
-				var liga := ColorRect.new()
-				var comprado_ant: bool = player.habilidades.has(nos[i - 1]["id"])
-				liga.color = ramo["cor"] if comprado_ant else Color(0.3, 0.26, 0.22)
-				liga.custom_minimum_size = Vector2(4, 14)
-				liga.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-				col.add_child(liga)
-			col.add_child(_no_habilidade(nos[i], ramo["cor"]))
-
-
-func _no_habilidade(no: Dictionary, cor: Color) -> Control:
-	var est := Habilidades.estado(player.classe, no["id"], player.habilidades)
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(310, 92)
-	b.icon = Habilidades.icone(no["id"])
-	b.expand_icon = false
-	b.add_theme_constant_override("icon_max_width", 54)
-	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.text = "%s\n%s" % [no["nome"], ("Aprendida" if est == "comprada" else "Custo: %d ponto%s" % [no["custo"], "" if no["custo"] == 1 else "s"])]
-	b.add_theme_font_size_override("font_size", 18)
-	var s: StyleBoxFlat = b.get_theme_stylebox("normal").duplicate()
-	var sh: StyleBoxFlat = b.get_theme_stylebox("hover").duplicate()
-	match est:
-		"comprada":
-			s.bg_color = Color(cor.r * 0.3, cor.g * 0.3, cor.b * 0.3, 1)
-			s.border_color = cor
-			sh.bg_color = s.bg_color.lightened(0.05)
-			sh.border_color = cor.lightened(0.3)
-		"disponivel":
-			s.border_color = Jogo.COR_OURO
-			if player.pontos >= no["custo"]:
-				s.border_color = Jogo.COR_OURO_CLARO
-				s.set_border_width_all(4)
-		_:
-			b.modulate = Color(0.55, 0.55, 0.55)
-	b.add_theme_stylebox_override("normal", s)
-	b.add_theme_stylebox_override("hover", sh)
-	b.mouse_entered.connect(func(): _dica.text = "%s — %s" % [no["nome"], no["desc"]] + ("" if est != "bloqueada" else "   (aprenda a anterior primeiro)"))
-	b.pressed.connect(func():
-		if est == "disponivel":
-			if player.aprender(no["id"]):
-				_dica.text = "Aprendeu %s!" % no["nome"]
-				_atualizar()
-			else:
-				_dica.text = "Pontos insuficientes. Suba de nível derrotando inimigos.")
-	# ícone pixelado em escala inteira
-	b.icon = _icone_escalado(b.icon, 3)
-	return b
+	if _loja:
+		_montar_loja()
 
 
 var _cache_icones := {}
@@ -219,6 +160,87 @@ func _icone_escalado(tex: Texture2D, k: int) -> Texture2D:
 
 
 # ------------------------------------------------------------------ LOJA
+
+# ------------------------------------------------------------------ CRAFT (nas bancadas)
+func _aba_craft() -> Control:
+	var sc := ScrollContainer.new()
+	sc.name = "Forja e Craft"
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_craft = VBoxContainer.new()
+	_craft.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_craft.add_theme_constant_override("separation", 10)
+	sc.add_child(_craft)
+	return sc
+
+
+func _montar_craft() -> void:
+	for c in _craft.get_children():
+		c.queue_free()
+	var livre := Jogo.modo == "defesa"
+	if estacao == "" and not livre:
+		_craft.add_child(_titulo_secao("Você precisa de uma bancada"))
+		var l := Jogo.rotulo("Para criar, vá até uma bancada e aperte E:\n" +
+			"• FORJA (armas e armaduras): Doran, na Vila de Cinzas, e a forja do acampamento das Minas.\n" +
+			"• MESA DE ALQUIMIA (frascos, cintos e anéis): ao lado do mercado da Vila e no acampamento do Bosque.\n" +
+			"• BANCADA DE TRABALHO (ferramentas e couro): na Vila, no acampamento dos lenhadores e no das Minas.\n\n" +
+			"Minere com E perto de árvores, rochas, veios de ferro, cristais e ervas. " +
+			("O guerreiro rende mais madeira, pedra e ferro." if player.classe == "cavaleiro" else "O mago (segurando E) rende mais cristal e erva."),
+			17, Color(0.85, 0.8, 0.72))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(1100, 0)
+		_craft.add_child(l)
+		return
+	var estacoes := [estacao] if estacao != "" else Receitas.ESTACOES.keys()
+	for est in estacoes:
+		var info: Dictionary = Receitas.ESTACOES[est]
+		_craft.add_child(_titulo_secao("%s  ·  %s" % [info["nome"], info["desc"]]))
+		var grade := GridContainer.new()
+		grade.columns = 3
+		grade.add_theme_constant_override("h_separation", 10)
+		grade.add_theme_constant_override("v_separation", 10)
+		_craft.add_child(grade)
+		for r in Receitas.da_estacao(est, player.classe):
+			var st := Receitas.estado(r)
+			var b := Button.new()
+			b.focus_mode = Control.FOCUS_NONE
+			b.custom_minimum_size = Vector2(360, 72)
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			var tex: Texture2D = Equip.icone(r["item"]) if r.has("item") else Loja.icone(r["id"] if r["id"] != "frasco" else "frasco")
+			b.icon = _icone_escalado(tex, 2) if tex else null
+			b.add_theme_font_size_override("font_size", 15)
+			if r.has("item"):
+				b.add_theme_color_override("font_color", Equip.cor(r["item"]))
+			match st:
+				"feito":
+					b.text = "%s\nJá feito" % r["nome"]
+					b.disabled = true
+				"bloqueado":
+					b.text = "%s\nCrie a versão anterior" % r["nome"]
+					b.disabled = true
+				_:
+					b.text = "%s\n%s" % [r["nome"], Jogo.texto_custo(r["custo"])]
+					if not Jogo.tem_recursos(r["custo"]):
+						b.modulate = Color(0.75, 0.65, 0.65)
+			var rr: Dictionary = r
+			b.mouse_entered.connect(func():
+				var txt := Receitas.descricao(rr)
+				if rr.has("item"):
+					var it := Equip.item(rr["item"])
+					var partes := []
+					for k in it.get("stats", {}):
+						partes.append("%s +%d" % [Equip.NOME_STAT[k], it["stats"][k]])
+					txt = "%s (%s, %s): %s" % [it["nome"], Equip.RARIDADE[it["raridade"]][0], ", ".join(partes), txt]
+				_dica.text = txt)
+			b.pressed.connect(func():
+				if Receitas.craftar(rr):
+					_dica.text = "Você criou: %s! (veja na aba Equipamento)" % rr["nome"]
+					_atualizar()
+				else:
+					_dica.text = "Falta material para %s (%s)." % [rr["nome"], Jogo.texto_custo(rr["custo"])])
+			grade.add_child(b)
+
+
+# ------------------------------------------------------------------ LOJA (modo Defesa)
 func _aba_loja() -> Control:
 	var sc := ScrollContainer.new()
 	sc.name = "Loja"
@@ -243,7 +265,8 @@ func _montar_loja() -> void:
 	var armas: Array = Loja.ARMAS[player.classe]
 	for i in range(1, armas.size() if Jogo.modo != "historia" else 1):
 		var a: Dictionary = armas[i]
-		var estado := "comprada" if Jogo.tier_arma >= i else ("disponivel" if Jogo.tier_arma == i - 1 else "bloqueada")
+		var base := "espada" if player.classe == "cavaleiro" else "cajado"
+		var estado := "comprada" if Jogo.inventario.has(base + str(i)) else ("disponivel" if Jogo.inventario.has(base + str(i - 1)) else "bloqueada")
 		var b := _cartao_item(a["icone"], a["nome"], a["preco"], a["desc"], estado)
 		var tier := i
 		b.pressed.connect(func(): _comprar_arma(tier))
@@ -260,7 +283,7 @@ func _montar_loja() -> void:
 			desc += "  (tem %d/%d)" % [Jogo.frascos, Jogo.frascos_max]
 			if Jogo.frascos >= Jogo.frascos_max:
 				estado = "comprada"
-		elif Jogo.itens.has(e["id"]):
+		elif Jogo.inventario.has({"amuleto": "amuleto_vida", "botas": "anel_vento"}.get(e["id"], "")):
 			estado = "comprada"
 		var b := _cartao_item(e["icone"], e["nome"], e["preco"], desc, estado)
 		var id: String = e["id"]
@@ -321,13 +344,14 @@ func _cartao_item(icone: String, nome: String, preco: int, desc: String, estado:
 
 func _comprar_arma(tier: int) -> void:
 	var a: Dictionary = Loja.ARMAS[player.classe][tier]
-	if Jogo.tier_arma != tier - 1:
+	var base := "espada" if player.classe == "cavaleiro" else "cajado"
+	if Jogo.inventario.has(base + str(tier)) or not Jogo.inventario.has(base + str(tier - 1)):
 		return
 	if not Jogo.gastar_ouro(a["preco"]):
 		_dica.text = "Ouro insuficiente para %s." % a["nome"]
 		return
-	Jogo.tier_arma = tier
-	Jogo.compras_mudaram.emit()
+	Equip.ganhar(base + str(tier), false)
+	Equip.equipar("arma", base + str(tier))
 	_dica.text = "Você equipou: %s!" % a["nome"]
 	_atualizar()
 
@@ -338,7 +362,8 @@ func _comprar_equip(id: String) -> void:
 			continue
 		if id == "pocao" and Jogo.frascos >= Jogo.frascos_max:
 			return
-		if id != "pocao" and Jogo.itens.has(id):
+		var peca: String = {"amuleto": "amuleto_vida", "botas": "anel_vento"}.get(id, "")
+		if id != "pocao" and Jogo.inventario.has(peca):
 			return
 		if not Jogo.gastar_ouro(e["preco"]):
 			_dica.text = "Ouro insuficiente para %s." % e["nome"]
@@ -346,7 +371,7 @@ func _comprar_equip(id: String) -> void:
 		if id == "pocao":
 			Jogo.frascos += 1
 		else:
-			Jogo.itens[id] = true
+			Equip.ganhar(peca)
 		Jogo.compras_mudaram.emit()
 		_dica.text = "Comprou: %s!" % e["nome"]
 	_atualizar()
@@ -436,6 +461,7 @@ func _aba_controles() -> Control:
 		["SHIFT", "Rolar (esquiva com invencibilidade, gasta fôlego)"],
 		["E", "Interagir / minerar (o mago segura E para extrair com magia)"],
 		["F", "Beber um Frasco Rubro (cura e para o sangramento)"],
+		["Q", "POSSESSÃO: com a barra de Fúria cheia, o Orb assume a forma sombria"],
 		["1 a 8 ou clique na barra de baixo", "Escolher uma defesa para construir; clique no chão para colocar"],
 		["9", "Reparar o castelo"],
 		["ESPAÇO", "Começar a próxima onda sem esperar"],
@@ -453,48 +479,3 @@ func _aba_controles() -> Control:
 
 
 # ------------------------------------------------------------------ CRAFT (Forja do cavaleiro / Grimório do mago)
-func _aba_craft() -> Control:
-	var sc := ScrollContainer.new()
-	sc.name = "Forja" if Jogo.classe == "cavaleiro" else "Grimório"
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_craft = VBoxContainer.new()
-	_craft.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_craft.add_theme_constant_override("separation", 10)
-	sc.add_child(_craft)
-	return sc
-
-
-func _montar_craft() -> void:
-	for c in _craft.get_children():
-		c.queue_free()
-	var dados := Receitas.lista(player.classe)
-	_craft.add_child(_titulo_secao(dados["titulo"]))
-	var txt := "Minere com E perto de árvores, rochas, veios, cristais e ervas. " + \
-		("O cavaleiro rende mais madeira, pedra e ferro." if player.classe == "cavaleiro" else "O mago (segurando E) rende mais cristal e erva.")
-	var l := Jogo.rotulo(txt, 16, Color(0.85, 0.8, 0.72))
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(1060, 0)
-	_craft.add_child(l)
-	var grade := GridContainer.new()
-	grade.columns = 3
-	grade.add_theme_constant_override("h_separation", 10)
-	grade.add_theme_constant_override("v_separation", 10)
-	_craft.add_child(grade)
-	for item in dados["itens"]:
-		var est := Receitas.estado(item)
-		var estado_cartao := "comprada" if est == "feito" else ("bloqueada" if est == "bloqueado" else "disponivel")
-		var b := _cartao_item(item["icone"], item["nome"], 0, item["desc"] + "  Custo: " + Jogo.texto_custo(item["custo"]), estado_cartao)
-		if estado_cartao == "disponivel":
-			b.text = "%s\n%s" % [item["nome"], Jogo.texto_custo(item["custo"])]
-			b.add_theme_font_size_override("font_size", 16)
-			b.modulate = Color.WHITE if Jogo.tem_recursos(item["custo"]) else Color(0.75, 0.65, 0.65)
-		elif estado_cartao == "comprada":
-			b.text = "%s\nFeito" % item["nome"]
-		var it: Dictionary = item
-		b.pressed.connect(func():
-			if Receitas.craftar(it):
-				_dica.text = "Você criou: %s!" % it["nome"]
-				_atualizar()
-			else:
-				_dica.text = "Falta material para %s (%s)." % [it["nome"], Jogo.texto_custo(it["custo"])])
-		grade.add_child(b)

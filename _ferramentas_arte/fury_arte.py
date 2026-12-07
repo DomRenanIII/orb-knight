@@ -710,10 +710,6 @@ def masmorra():
 
 
 if __name__ == '__main__':
-    zumbi()
-    esqueleto()
-    criatura_sombria()
-    rei_ossudo()
-    devorador()
+    # os monstros agora são humanoides: veja humanos.py (as funções acima ficaram só como referência)
     masmorra()
     print('ok')
