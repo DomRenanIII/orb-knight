@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://personagem/jogador.gd" id="1_jog"]
+[ext_resource type="Script" path="res://personagem/camera_jogo.gd" id="2_cam"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_corpo"]
 radius = 17.0
@@ -24,4 +25,5 @@ shape = SubResource("CircleShape2D_corpo")
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+position_smoothing_speed = 7.5
+script = ExtResource("2_cam")

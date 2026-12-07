@@ -85,10 +85,15 @@ func _ready() -> void:
 	recarga_ataque = base["recarga_ataque"]
 	recarga_especial = base["recarga_especial"]
 	vida_atual = vida_maxima
-	if Jogo.modo == "historia":
+	if Jogo.modo != "defesa":
 		Jogo.aplicar_save_no_jogador(self)
 	recalcular_mods()
 	vida_atual = vida_maxima
+	if not Jogo.transicao.is_empty():
+		# passando de cena (entrar/sair de masmorra, próximo andar): mantém vida e frascos
+		vida_atual = clampf(Jogo.transicao.get("vida", vida_maxima), 1.0, vida_maxima)
+		Jogo.frascos = mini(int(Jogo.transicao.get("frascos", Jogo.frascos)), Jogo.frascos_max)
+		Jogo.transicao = {}
 	montar_animacoes()
 	sprite.frame_changed.connect(_quadro_mudou)
 	sprite.animation_finished.connect(_animacao_terminou)
@@ -155,6 +160,13 @@ func recalcular_mods() -> void:
 	if Jogo.feitos.has("manto"):
 		mods["reducao"] = mods.get("reducao", 0.0) + 0.12
 		mods["regen"] = mods.get("regen", 0.0) + 0.35
+	# relíquias dos chefes das masmorras
+	if Jogo.feitos.has("coroa_ossian"):
+		mods["vida"] = mods.get("vida", 0.0) + 40
+		mods["reducao"] = mods.get("reducao", 0.0) + 0.05
+	if Jogo.feitos.has("lamina_furia"):
+		mods["dano"] = mods.get("dano", 0.0) + 3
+		mods["roubo"] = mods.get("roubo", 0.0) + 0.08
 	var base: Dictionary = CLASSES.get(classe, CLASSES["cavaleiro"])
 	vida_maxima = int(base["vida"] + mods.get("vida", 0.0))
 	if vida_maxima > antes_vida:
@@ -208,6 +220,10 @@ func _aplicar_golpe(alvo, valor: int, origem: Vector2) -> void:
 	if mods.get("arma_queimar", 0.0) > 0.0:
 		efeitos["queimar"] = 3.0
 	alvo.receber_dano(valor, origem, efeitos)
+	if Jogo.feitos.has("lamina_furia"):
+		var fx := Efeito.criar(get_parent(), "impacto", alvo.global_position + Vector2(randf_range(-8, 8), -10), 1.3, 6)
+		if fx:
+			fx.modulate = Color(0.75, 0.4, 1.6)
 	var roubo: float = mods.get("roubo", 0.0)
 	if roubo > 0.0:
 		curar(maxf(1.0, valor * roubo), false)
@@ -655,6 +671,9 @@ func morrer() -> void:
 func _sacudir_camera(forca: float) -> void:
 	var cam := get_node_or_null("Camera2D") as Camera2D
 	if cam == null:
+		return
+	if cam.has_method("sacudir"):
+		cam.sacudir(forca)
 		return
 	var tw := create_tween()
 	for i in 5:

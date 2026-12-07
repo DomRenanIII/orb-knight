@@ -185,7 +185,10 @@ func _destacar() -> void:
 
 func _escolher(i: int) -> void:
 	Jogo.classe = CLASSES[i]["id"]
-	if Jogo.modo == "historia":
+	if Jogo.modo == "masmorra":
+		Jogo.nova_masmorra_infinita(Jogo.classe)
+		get_tree().change_scene_to_file("res://masmorra/masmorra.tscn")
+	elif Jogo.modo == "historia":
 		Jogo.nova_historia(Jogo.classe)
 		Jogo.cinematica = "prologo"
 		Jogo.cena_depois = "res://historia/mundo.tscn"

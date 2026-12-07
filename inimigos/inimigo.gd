@@ -6,6 +6,11 @@ extends CharacterBody2D
 ##  - Golem: ergue os braços (aviso vermelho no chão) e ARRANCA um bocado de vida (% da vida máxima) + atordoa.
 ##  - Espectro: de longe, lança MALDIÇÃO: recargas mais lentas e jogador mais lento.
 ##  - Rei Slime (chefe): tudo do slime, mais forte, e se divide em slimes ao morrer.
+##  - Zumbi: lento, mas corre quando você está ferido. Mordida com sangramento e lentidão. Às vezes se levanta de novo.
+##  - Esqueleto: avisa (brilho vermelho), avança com um corte e recua. Bloqueia golpes com o escudo.
+##  - Criatura Sombria: quase invisível de longe, se teleporta para as suas costas e ataca com garras (rouba vida).
+## Dificuldade: todos têm mais vida, dano, velocidade e alcance de visão (DIFICULDADE), avisam os vizinhos
+## quando te veem ou apanham, e resistem a ser travados por golpes seguidos.
 ## Cada nível a mais: +40% vida, +25% dano, +5% velocidade, mais ouro e XP. Elites: vida x2,2 e dano x1,4.
 
 const TIPOS := {
@@ -65,12 +70,47 @@ const TIPOS := {
 	},
 }
 
+const DIFICULDADE := {"vida": 1.25, "dano": 1.3, "velocidade": 1.1, "aggro": 1.35, "recarga": 0.8}
+
+const NOVOS := {
+	"zumbi": {
+		"nome": "Zumbi", "pasta": "res://inimigos/zumbi", "vida": 15, "velocidade": 50.0, "dano": 9,
+		"xp": 12, "ouro": 2, "escala": 0.9, "raio": 15.0, "aggro": 300.0, "direcional": true, "fps": 7.0,
+		"dano_construcao": 1.2, "voa": false, "recarga": 1.5,
+		"habilidade": "Mordida: sangramento e lentidão. Corre quando você está ferido e às vezes se levanta de novo.",
+	},
+	"esqueleto": {
+		"nome": "Esqueleto", "pasta": "res://inimigos/esqueleto", "vida": 11, "velocidade": 96.0, "dano": 11,
+		"xp": 16, "ouro": 3, "escala": 0.9, "raio": 13.0, "aggro": 380.0, "direcional": true, "fps": 11.0,
+		"dano_construcao": 1.0, "voa": false, "recarga": 1.3,
+		"habilidade": "Corte com avanço (brilha vermelho antes). Bloqueia 40% dos golpes com o escudo: ataque pelos lados.",
+	},
+	"sombra": {
+		"nome": "Criatura Sombria", "pasta": "res://inimigos/sombra", "vida": 10, "velocidade": 112.0, "dano": 10,
+		"xp": 20, "ouro": 4, "escala": 0.9, "raio": 13.0, "aggro": 420.0, "direcional": true, "fps": 9.0,
+		"dano_construcao": 0.8, "voa": true, "recarga": 2.4,
+		"habilidade": "Quase invisível de longe. Se teleporta para as suas costas e rasga com garras que roubam vida.",
+	},
+	"rei_ossudo": {
+		"nome": "Ossian, o Rei Sem Carne", "pasta": "res://inimigos/rei_ossudo", "vida": 420, "velocidade": 74.0, "dano": 24,
+		"xp": 700, "ouro": 300, "escala": 1.5, "raio": 20.0, "aggro": 900.0, "direcional": true, "fps": 9.0,
+		"dano_construcao": 1.0, "voa": false, "recarga": 1.6, "chefe": true, "tam": 96,
+		"habilidade": "Chefe das Catacumbas. Corte em arco, lanças de osso, chama esqueletos e gira com o espadão.",
+	},
+	"devorador": {
+		"nome": "A Fome Sem Rosto", "pasta": "res://inimigos/devorador", "vida": 620, "velocidade": 82.0, "dano": 26,
+		"xp": 1000, "ouro": 420, "escala": 1.5, "raio": 22.0, "aggro": 1000.0, "direcional": true, "fps": 8.0,
+		"dano_construcao": 1.0, "voa": true, "recarga": 1.6, "chefe": true, "tam": 96,
+		"habilidade": "Chefe do Poço. Mergulha na sombra e surge embaixo de você, anel de tentáculos, apaga a luz.",
+	},
+}
+
 const CORES_NIVEL := [Color(0.92, 0.92, 0.92), Color(0.5, 0.95, 0.5), Color(0.45, 0.7, 1.0),
 	Color(0.8, 0.5, 1.0), Color(1.0, 0.62, 0.2), Color(1.0, 0.3, 0.3)]
 
 signal morreu(inimigo)
 
-@export_enum("slime", "morcego", "golem", "espectro", "sapador", "slime_rei", "mae_podre", "guardiao", "bispo") var tipo := "slime"
+@export_enum("slime", "morcego", "golem", "espectro", "sapador", "slime_rei", "mae_podre", "guardiao", "bispo", "zumbi", "esqueleto", "sombra", "rei_ossudo", "devorador") var tipo := "slime"
 @export_range(1, 20) var nivel := 1
 @export var elite := false
 
@@ -106,6 +146,18 @@ var _guia := {}
 var _t_guia := 0.0
 static var _mat_elite: ShaderMaterial
 var _ponto_casa := Node2D.new()
+var _alerta := 0.0          # avisado por um vizinho: enxerga muito mais longe
+var _hits: Array[float] = []
+var _firme := 0.0           # resistência a travamento (não interrompe com golpes)
+var _ja_levantou := false   # zumbi
+var _caido := false
+var _recuo := 0.0           # esqueleto recuando depois do corte
+
+
+static func dados_de(t: String) -> Dictionary:
+	if TIPOS.has(t):
+		return TIPOS[t]
+	return NOVOS.get(t, TIPOS["slime"])
 
 
 static func mult_vida(nv: int) -> float:
@@ -122,12 +174,14 @@ static func cor_nivel(nv: int) -> Color:
 
 func _ready() -> void:
 	add_to_group("inimigos")
-	dados = TIPOS.get(tipo, TIPOS["slime"])
-	var mv := mult_vida(nivel) * (2.2 if elite else 1.0)
-	var md := mult_dano(nivel) * (1.4 if elite else 1.0)
+	dados = dados_de(tipo).duplicate()
+	dados["aggro"] = dados["aggro"] * DIFICULDADE["aggro"]
+	dados["recarga"] = dados["recarga"] * DIFICULDADE["recarga"]
+	var mv := mult_vida(nivel) * (2.2 if elite else 1.0) * DIFICULDADE["vida"]
+	var md := mult_dano(nivel) * (1.4 if elite else 1.0) * DIFICULDADE["dano"]
 	vida_maxima = maxi(1, int(round(dados["vida"] * mv)))
 	vida_atual = vida_maxima
-	velocidade = dados["velocidade"] * (1.0 + 0.05 * (nivel - 1)) * randf_range(0.92, 1.08)
+	velocidade = dados["velocidade"] * (1.0 + 0.05 * (nivel - 1)) * randf_range(0.92, 1.08) * DIFICULDADE["velocidade"]
 	dano_contato = dados["dano"] * md
 	experiencia = int(round(dados["xp"] * (1.0 + 0.3 * (nivel - 1)) * (3.0 if elite else 1.0)))
 	ouro = int((dados["ouro"] + (nivel - 1)) * (3 if elite else 1))
@@ -154,8 +208,12 @@ func _ready() -> void:
 			anims["andar_" + d] = ["andar_%s.png" % d, dados["fps"], true]
 	else:
 		anims["andar"] = ["voar.png", dados["fps"], true]
-	if tipo in ["golem", "espectro", "mae_podre", "guardiao", "bispo"]:
-		anims["ataque"] = ["ataque.png", 10.0, false]
+	if tipo in ["golem", "espectro", "mae_podre", "guardiao", "bispo", "zumbi", "esqueleto", "sombra", "rei_ossudo", "devorador"]:
+		anims["ataque"] = ["ataque.png", 12.0 if tipo in ["esqueleto", "sombra"] else 10.0, false]
+	if tipo == "zumbi":
+		anims["levantar"] = ["levantar.png", 6.0, false]
+	if tipo == "esqueleto":
+		anims["bloqueio"] = ["bloqueio.png", 8.0, false]
 	var tq: int = dados.get("tam", 64)
 	_sprite.sprite_frames = Quadros.criar(dados["pasta"], anims, Vector2i(tq, tq))
 	_sprite.scale = Vector2.ONE * Jogo.ESCALA_PIXEL * esc
@@ -231,7 +289,9 @@ func _criar_etiqueta(esc: float) -> void:
 # ------------------------------------------------------------------ comportamento
 func _physics_process(delta: float) -> void:
 	_t_ataque = maxf(0.0, _t_ataque - delta)
-	if morto:
+	_alerta = maxf(0.0, _alerta - delta)
+	_firme = maxf(0.0, _firme - delta)
+	if morto or _caido:
 		return
 	_processar_efeitos(delta)
 	var alvo = _escolher_alvo()
@@ -266,6 +326,20 @@ func _physics_process(delta: float) -> void:
 			elif d < 250.0:
 				dir = dir.orthogonal() * (1.0 if int(_jitter.x) % 2 == 0 else -1.0)
 	var vel := velocidade
+	if tipo == "zumbi" and alvo == _jogador and _jogador.vida_atual < _jogador.vida_maxima * 0.5:
+		vel *= 1.55 # sente o cheiro de sangue
+	if tipo == "esqueleto" and alvo == _jogador:
+		var dj := global_position.distance_to(_jogador.global_position)
+		if _recuo > 0.0:
+			_recuo -= delta
+			dir = -global_position.direction_to(_jogador.global_position)
+		elif dj < 70.0 and _t_ataque > 0.0:
+			dir = dir.orthogonal() * (1.0 if int(_jitter.x) % 2 == 0 else -1.0) # circula esperando a brecha
+	if tipo == "sombra":
+		var longe: bool = alvo != _jogador or global_position.distance_to(_jogador.global_position) > 210.0
+		var a_alvo := 0.16 if (longe and not _atacando) else 1.0
+		_sprite.self_modulate.a = move_toward(_sprite.self_modulate.a, a_alvo, delta * 3.0)
+		_barra.visible = _sprite.self_modulate.a > 0.5 and _barra_frente.visible
 	if _congelado > 0.0:
 		vel *= 0.35
 	elif _lento > 0.0:
@@ -310,17 +384,49 @@ func _escolher_alvo():
 		var m = _grade.muro_mais_proximo(global_position)
 		if m != null:
 			return m
-	if jogador_ok and global_position.distance_to(_jogador.global_position) < dados["aggro"] * (1.0 if _castelo != null else 1.4):
+	var aggro: float = dados["aggro"] * (1.0 if _castelo != null else 1.4) * (2.4 if _alerta > 0.0 else 1.0)
+	if jogador_ok and global_position.distance_to(_jogador.global_position) < aggro and _enxerga():
+		if _alerta <= 0.0:
+			_alertar_vizinhos()
+		_alerta = maxf(_alerta, 3.0)
 		return _jogador
 	if _castelo != null and not _castelo.destruido:
 		return _castelo
-	if Jogo.modo == "historia":
+	if Jogo.modo != "defesa":
 		# sem castelo: volta pra casa
 		if global_position.distance_to(casa) > 12.0:
 			_ponto_casa.global_position = casa
 			return _ponto_casa
 		return null
 	return _jogador if jogador_ok else null
+
+
+var _ve := true
+var _t_ve := 0.0
+static var _masmorra_cache := -1
+
+
+## Nas masmorras os inimigos precisam de linha de visão (não te veem através das paredes).
+func _enxerga() -> bool:
+	if dados.get("chefe", false):
+		return true
+	if _masmorra_cache == -1 or Engine.get_physics_frames() % 120 == 0:
+		_masmorra_cache = 1 if get_tree().get_first_node_in_group("masmorra") != null else 0
+	if _masmorra_cache == 0:
+		return true
+	_t_ve -= get_physics_process_delta_time()
+	if _t_ve <= 0.0:
+		_t_ve = 0.3
+		var q := PhysicsRayQueryParameters2D.create(global_position, _jogador.global_position, Jogo.CAMADA_CENARIO)
+		_ve = get_world_2d().direct_space_state.intersect_ray(q).is_empty()
+	return _ve or (_alerta > 0.0 and global_position.distance_to(_jogador.global_position) < 200.0)
+
+
+## Um inimigo que te vê (ou apanha) chama os que estão por perto.
+func _alertar_vizinhos() -> void:
+	for e in get_tree().get_nodes_in_group("inimigos"):
+		if e != self and not e.morto and e.global_position.distance_squared_to(global_position) < 340.0 * 340.0:
+			e._alerta = maxf(e._alerta, 5.0)
 
 
 func _animar(dir: Vector2) -> void:
@@ -358,6 +464,24 @@ func _tentar_atacar(alvo) -> void:
 			if alvo != null and global_position.distance_to(alvo.global_position) < 330.0:
 				_iniciar_ataque(alvo)
 				return
+		"zumbi":
+			if jogador_perto or (_jogador != null and not _jogador.morto and global_position.distance_to(_jogador.global_position) < alcance + 18.0):
+				_iniciar_ataque(_jogador)
+				return
+		"esqueleto":
+			if _jogador != null and not _jogador.morto and _recuo <= 0.0 \
+					and global_position.distance_to(_jogador.global_position) < alcance + 70.0:
+				_iniciar_ataque(_jogador)
+				return
+		"sombra":
+			if _jogador != null and not _jogador.morto and alvo == _jogador:
+				var d := global_position.distance_to(_jogador.global_position)
+				if d < 330.0 and d > alcance + 10.0:
+					_teleportar_atras()
+					return
+				if d <= alcance + 10.0:
+					_iniciar_ataque(_jogador)
+					return
 		_:
 			if jogador_perto:
 				_golpear_jogador()
@@ -388,7 +512,7 @@ func _tentar_atacar(alvo) -> void:
 				_t_ataque = dados["recarga"]
 				_pulinho()
 			return
-	if dados["voa"] and tipo != "espectro" and _castelo != null and not _castelo.destruido:
+	if dados["voa"] and tipo != "espectro" and tipo != "sombra" and _castelo != null and not _castelo.destruido:
 		if global_position.distance_to(_castelo.global_position) < 80.0:
 			_castelo.receber_dano(int(ceil(dano_contato * dados["dano_construcao"])), self)
 			_t_ataque = dados["recarga"]
@@ -423,6 +547,10 @@ func _iniciar_ataque(alvo) -> void:
 		_aviso = Efeito.criar(get_parent(), "aviso", global_position + Vector2(0, 14), 1.25 * dados["escala"], 0)
 		if _aviso:
 			_aviso.speed_scale = 0.5
+	elif tipo == "esqueleto":
+		# brilho vermelho de aviso antes do corte
+		_sprite.modulate = Color(1.8, 0.6, 0.6)
+		create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.3)
 
 
 func _quadro_mudou() -> void:
@@ -431,6 +559,14 @@ func _quadro_mudou() -> void:
 	var q := _sprite.frame
 	if tipo == "golem" and q == 5:
 		_esmagar()
+	elif tipo == "zumbi" and q == 4:
+		_morder()
+	elif tipo == "esqueleto" and q == 4 and _jogador != null:
+		_empurrao = global_position.direction_to(_jogador.global_position) * 420.0
+	elif tipo == "esqueleto" and q == 5:
+		_cortar()
+	elif tipo == "sombra" and (q == 3 or q == 5):
+		_garras()
 	elif tipo == "espectro" and q == 4:
 		var alvo = _alvo_ataque
 		if alvo != null and is_instance_valid(alvo):
@@ -438,6 +574,61 @@ func _quadro_mudou() -> void:
 				{"maldicao": [1.6, 0.75, 4.0 + 0.3 * (nivel - 1)], "empurrao": 120.0})
 			if alvo != _jogador:
 				m.collision_mask = Jogo.CAMADA_CONSTRUCOES | Jogo.CAMADA_CENARIO
+
+
+func _alcance_corpo() -> float:
+	return dados["raio"] * dados["escala"] + 24.0
+
+
+func _morder() -> void:
+	if _jogador == null or _jogador.morto:
+		return
+	if global_position.distance_to(_jogador.global_position) < _alcance_corpo() + 26.0:
+		_jogador.receber_ataque(dano_contato, global_position,
+			{"empurrao": 180.0, "lento": [0.55, 1.6], "sangramento": [1.0 + floorf(nivel / 3.0), 3.0]})
+
+
+func _cortar() -> void:
+	if _jogador == null or _jogador.morto:
+		return
+	Efeito.criar(get_parent(), "impacto", global_position + global_position.direction_to(_jogador.global_position) * 34.0, 1.3, 6)
+	if global_position.distance_to(_jogador.global_position) < _alcance_corpo() + 34.0:
+		_jogador.receber_ataque(dano_contato * 1.15, global_position, {"empurrao": 360.0})
+	_recuo = 0.45
+
+
+func _garras() -> void:
+	if _jogador == null or _jogador.morto:
+		return
+	if global_position.distance_to(_jogador.global_position) < _alcance_corpo() + 30.0:
+		var tirado: int = _jogador.receber_ataque(dano_contato * 0.7, global_position,
+			{"empurrao": 200.0, "maldicao": [1.3, 0.85, 2.5]})
+		if tirado > 0 and vida_atual < vida_maxima:
+			var cura := mini(tirado, vida_maxima - vida_atual)
+			vida_atual += cura
+			Efeito.numero(get_parent(), "+%d" % cura, global_position, Color(0.75, 0.5, 1.0), 14)
+			_atualizar_barra()
+
+
+## Criatura sombria: some e reaparece nas costas do jogador
+func _teleportar_atras() -> void:
+	_t_ataque = dados["recarga"]
+	var j = _jogador
+	var tras: Vector2 = -j.velocity.normalized() if j.velocity.length() > 20.0 else Vector2.from_angle(randf() * TAU)
+	var destino: Vector2 = j.global_position + tras * 64.0
+	var fx := Efeito.criar(get_parent(), "impacto", global_position, 1.4, 0)
+	if fx:
+		fx.modulate = Color(0.6, 0.3, 1.0)
+	_sprite.self_modulate.a = 0.0
+	global_position = destino
+	var fx2 := Efeito.criar(get_parent(), "impacto", destino, 1.4, 0)
+	if fx2:
+		fx2.modulate = Color(0.6, 0.3, 1.0)
+	await get_tree().create_timer(0.28, false).timeout # janela para reagir (rolar!)
+	if not morto and not _caido and is_instance_valid(_jogador):
+		_sprite.self_modulate.a = 1.0
+		_iniciar_ataque(_jogador)
+		_t_ataque = dados["recarga"]
 
 
 func _esmagar() -> void:
@@ -477,8 +668,25 @@ func congelar(tempo: float) -> void:
 
 
 func receber_dano(valor: int, origem: Vector2 = Vector2.INF, efeitos := {}) -> void:
-	if morto:
+	if morto or _caido:
 		return
+	_alerta = maxf(_alerta, 4.0)
+	if tipo == "esqueleto" and not _atacando and not _tomando_dano and randf() < 0.4:
+		# escudo na frente: bloqueia quase tudo
+		valor = maxi(1, int(valor * 0.2))
+		Efeito.numero(get_parent(), "BLOQUEIO", global_position + Vector2(0, -30), Color(0.8, 0.85, 1.0), 14)
+		_sprite.play("bloqueio")
+		_tomando_dano = true
+		_tirar_vida(valor, Color(0.7, 0.7, 0.8))
+		return
+	# resistência: 3 golpes seguidos e ele para de ser interrompido por um tempo
+	var agora := Time.get_ticks_msec() / 1000.0
+	_hits.append(agora)
+	while _hits.size() > 0 and agora - _hits[0] > 1.4:
+		_hits.pop_front()
+	if _hits.size() >= 3 and _firme <= 0.0:
+		_firme = 1.6
+		_hits.clear()
 	if efeitos.has("lento"):
 		_lento = maxf(_lento, efeitos["lento"])
 		if efeitos.get("lento_forte", false):
@@ -491,9 +699,12 @@ func receber_dano(valor: int, origem: Vector2 = Vector2.INF, efeitos := {}) -> v
 	_tirar_vida(valor, Color(1, 0.95, 0.5))
 	if morto:
 		return
-	if not _atacando:
+	if not _atacando and _firme <= 0.0:
 		_tomando_dano = true
 		_sprite.play("dano")
+	elif _firme > 0.0:
+		_sprite.self_modulate = Color(1.6, 1.6, 1.6)
+		create_tween().tween_property(_sprite, "self_modulate", Color.WHITE, 0.1)
 
 
 func _tirar_vida(valor: int, cor: Color) -> void:
@@ -513,7 +724,10 @@ func _atualizar_barra() -> void:
 
 
 func morrer() -> void:
-	if morto:
+	if morto or _caido:
+		return
+	if tipo == "zumbi" and not _ja_levantou and randf() < 0.4:
+		_cair_e_levantar()
 		return
 	morto = true
 	_atacando = false
@@ -543,10 +757,40 @@ func morrer() -> void:
 	_sprite.play("morte")
 
 
+func _cair_e_levantar() -> void:
+	_ja_levantou = true
+	_caido = true
+	_atacando = false
+	_tomando_dano = false
+	collision_layer = 0
+	_barra.visible = false
+	_sprite.play("morte")
+	await get_tree().create_timer(2.2, false).timeout
+	if not is_instance_valid(self):
+		return
+	_sprite.play("levantar")
+	Efeito.numero(get_parent(), "Ele se levanta...", global_position + Vector2(0, -40), Color(0.6, 0.9, 0.5), 14)
+	await _sprite.animation_finished
+	vida_atual = maxi(1, vida_maxima / 2)
+	collision_layer = Jogo.CAMADA_INIMIGOS
+	_caido = false
+	_barra.visible = true
+	_atualizar_barra()
+	_alerta = 6.0
+	_animar(Vector2.DOWN)
+
+
 func _animacao_terminou() -> void:
 	var a := String(_sprite.animation)
 	if a == "morte":
+		if _caido:
+			return
 		queue_free()
+	elif a == "bloqueio":
+		_tomando_dano = false
+		_animar(Vector2.DOWN)
+	elif a == "levantar":
+		return
 	elif a == "dano":
 		_tomando_dano = false
 		_animar(Vector2.DOWN)

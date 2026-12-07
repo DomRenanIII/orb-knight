@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://masmorra/masmorra.gd" id="1_mas"]
+[ext_resource type="PackedScene" path="res://personagem/jogador.tscn" id="2_jog"]
+[ext_resource type="PackedScene" uid="uid://c2o2tjxqxo0md" path="res://UI/hu_djogador.tscn" id="3_hud"]
+
+[node name="masmorra" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_mas")
+
+[node name="knight" parent="." instance=ExtResource("2_jog")]
+
+[node name="HUDjogador" parent="." instance=ExtResource("3_hud")]

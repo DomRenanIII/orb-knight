@@ -1,3 +1,4 @@
+class_name Mundo
 extends Node2D
 ## MODO HISTÓRIA — "O Último Fragmento".
 ## Um mundo contínuo de 4 regiões (estilo soulslike), da esquerda para a direita:
@@ -37,10 +38,13 @@ const PORTOES := {4800.0: "chefe_mae", 7200.0: "chefe_guardiao"}
 
 # inimigos por região: [tipo, nível, quantidade, chance de elite]
 const HORDA := {
-	"vila": [["slime", 1, 7, 0.0], ["morcego", 1, 4, 0.0], ["slime", 2, 3, 0.1]],
-	"bosque": [["slime", 3, 7, 0.1], ["morcego", 3, 8, 0.1], ["espectro", 2, 4, 0.0], ["golem", 2, 2, 0.0]],
-	"minas": [["golem", 4, 6, 0.15], ["morcego", 4, 7, 0.1], ["espectro", 4, 3, 0.1], ["slime", 4, 4, 0.2]],
-	"catedral": [["espectro", 6, 8, 0.2], ["golem", 6, 4, 0.25], ["morcego", 6, 6, 0.2]],
+	"vila": [["slime", 1, 5, 0.0], ["morcego", 1, 4, 0.0], ["zumbi", 1, 5, 0.05], ["slime", 2, 3, 0.1]],
+	"bosque": [["slime", 3, 5, 0.1], ["morcego", 3, 6, 0.1], ["zumbi", 3, 5, 0.1], ["espectro", 2, 4, 0.0],
+		["sombra", 3, 3, 0.0], ["golem", 2, 2, 0.0]],
+	"minas": [["golem", 4, 5, 0.15], ["morcego", 4, 6, 0.1], ["esqueleto", 4, 6, 0.15], ["espectro", 4, 3, 0.1],
+		["zumbi", 4, 3, 0.2]],
+	"catedral": [["espectro", 6, 6, 0.2], ["esqueleto", 6, 6, 0.25], ["sombra", 6, 5, 0.2], ["golem", 6, 3, 0.25],
+		["morcego", 6, 4, 0.2]],
 }
 
 const RECURSOS := {
@@ -49,6 +53,9 @@ const RECURSOS := {
 	"minas": {"rocha": 16, "ferro": 16, "cristal": 8},
 	"catedral": {"cristal": 9, "ferro": 6},
 }
+
+# entradas das masmorras (dungeons) no mundo
+const ENTRADAS := {"catacumbas": Vector2(1850, 560), "poco": Vector2(5950, -590)}
 
 const NOTAS_POS := {
 	"nota_forca": Vector2(980, -300), "nota_crianca": Vector2(1560, 380), "nota_casca": Vector2(2050, -520),
@@ -82,6 +89,9 @@ func _ready() -> void:
 		Jogo.historia["aceso_altar_vila"] = true
 	knight.set_physics_process(false)
 	knight.position = ALTARES.get(Jogo.altar_atual, ALTARES["altar_vila"]) + Vector2(0, 110)
+	if Jogo.retorno_masmorra != Vector2.INF:
+		knight.position = Jogo.retorno_masmorra
+		Jogo.retorno_masmorra = Vector2.INF
 
 	_criar_tela()
 	_criar_chao()
@@ -91,6 +101,9 @@ func _ready() -> void:
 		Interagivel.criar(self, "altar", a, ALTARES[a])
 	for t in CHEFES:
 		_ocupar(CHEFES[t][0], 520)
+	for m in ENTRADAS:
+		_ocupar(ENTRADAS[m], 170)
+		Interagivel.criar(self, "entrada", m, ENTRADAS[m])
 	_criar_vila()
 	_criar_bosque()
 	_criar_minas()
@@ -528,7 +541,7 @@ func _chefe_derrotado(_c, t: String) -> void:
 	var flag: String = CHEFES[t][1]
 	Jogo.historia[flag] = true
 	hud.esconder_chefe()
-	hud.mostrar_regiao("GRANDE INIMIGO ABATIDO", Inimigo.TIPOS[t]["nome"])
+	hud.mostrar_regiao("GRANDE INIMIGO ABATIDO", Inimigo.dados_de(t)["nome"])
 	Jogo.frascos_max = mini(Jogo.frascos_max + 1, 7)
 	Jogo.frascos = Jogo.frascos_max
 	Jogo.ganhar_recurso("cristal", 4)
@@ -590,6 +603,20 @@ func conversar(id: String) -> void:
 		var m = get_node_or_null("MenuJogo")
 		if m and m.has_method("abrir"):
 			m.abrir(1)
+
+
+func entrar_masmorra(id: String) -> void:
+	if _encerrando:
+		return
+	_encerrando = true
+	Jogo.salvar_historia(knight)
+	Jogo.guardar_estado(knight)
+	Jogo.masmorra = {"id": id, "andar": 1, "seed": 7000 + (1 if id == "catacumbas" else 2) * 131}
+	_txt_grande.text = Masmorra.DEFS[id]["nome"]
+	_txt_grande.add_theme_color_override("font_color", Color(0.85, 0.75, 0.68))
+	_txt_grande.add_theme_font_size_override("font_size", 48)
+	await _escurecer(0.9)
+	get_tree().change_scene_to_file("res://masmorra/masmorra.tscn")
 
 
 func usar_altar(id: String, altar: Node, jogador) -> void:

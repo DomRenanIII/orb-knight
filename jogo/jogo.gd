@@ -55,6 +55,8 @@ var altar_atual := "altar_vila"
 var essencia_perdida := 0
 var pos_mancha := Vector2.INF
 const ARQUIVO_SAVE := "user://orb_knight_historia.json"
+var masmorra := {}   # masmorra atual: {"id", "andar", "seed"}
+var retorno_masmorra := Vector2.INF  # onde reaparecer no mundo ao sair da masmorra
 var cinematica := "prologo"   # qual cinemática a cena res://historia/cinematica.tscn vai tocar
 var cena_depois := "res://historia/mundo.tscn"
 
@@ -63,6 +65,8 @@ var tema: Theme
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# o nome do projeto continua "Orb Knight" para não perder os saves; a janela mostra o nome novo
+	DisplayServer.window_set_title("Orb of Fury")
 	_registrar_controles()
 	# o tema fica salvo em res://fontes/tema.tres (Projeto > Configurações > GUI > Tema),
 	# assim vale para TODA a interface, inclusive dentro de CanvasLayers
@@ -206,6 +210,28 @@ func aplicar_save_no_jogador(j) -> void:
 	for h in d.get("habilidades", []):
 		j.habilidades[h] = true
 	_save_carregado = {}
+
+
+var transicao := {}
+
+
+## Guarda o progresso do jogador em memória para a próxima cena (masmorras), sem mexer no save.
+func guardar_estado(j) -> void:
+	_save_carregado = {"nivel": j.nivel, "xp": j.xp_atual, "xp_nec": j.xp_necessario, "pontos": j.pontos,
+		"habilidades": j.habilidades.keys()}
+	transicao = {"vida": j.vida_atual, "frascos": frascos}
+
+
+func nova_masmorra_infinita(cls: String) -> void:
+	modo = "masmorra"
+	classe = cls
+	historia = {}
+	_save_carregado = {}
+	transicao = {}
+	nova_partida()
+	frascos_max = 4
+	frascos = 4
+	masmorra = {"id": "infinita", "andar": 1, "seed": randi()}
 
 
 func nova_historia(cls: String) -> void:

@@ -3,7 +3,8 @@ extends Node2D
 ## Ondas de monstros. A cada onda vem mais gente, e os NÍVEIS sobem:
 ##   Ondas 1-3 -> Nv 1 · Ondas 4-6 -> Nv 2 · Ondas 7-9 -> Nv 3 ... (+1 nível a cada 3 ondas)
 ##   20% dos inimigos vêm 1 nível acima. Elites (borda dourada) aparecem a partir da onda 5.
-##   Novos tipos entram aos poucos: morcego (onda 2), golem (3), espectro (4). Chefe a cada 5 ondas.
+##   Novos tipos entram aos poucos: morcego e zumbi (onda 2), golem (3), espectro e esqueleto (4),
+##   criatura sombria (6). Chefe a cada 5 ondas.
 
 signal estado_mudou(estado: String, onda: int)
 signal tempo_mudou(segundos: float)
@@ -30,7 +31,7 @@ static func nivel_base(n: int) -> int:
 
 
 static func chance_elite(n: int) -> float:
-	return clampf((n - 4) * 0.03, 0.0, 0.3)
+	return clampf((n - 3) * 0.035, 0.0, 0.35)
 
 
 static func tipos_da_onda(n: int) -> Array:
@@ -43,6 +44,12 @@ static func tipos_da_onda(n: int) -> Array:
 		t.append("espectro")
 	if n >= 3:
 		t.append("sapador")
+	if n >= 2:
+		t.append("zumbi")
+	if n >= 4:
+		t.append("esqueleto")
+	if n >= 6:
+		t.append("sombra")
 	return t
 
 
@@ -110,10 +117,11 @@ func _comecar_onda() -> void:
 ## Cada item: [tipo, nível, elite]
 static func montar_onda(n: int) -> Array:
 	var lista: Array = []
-	var total := mini(5 + n * 2, 60)
+	var total := mini(7 + int(n * 2.6), 72) # mais inimigos por onda (dificuldade maior)
 	var nv := nivel_base(n)
 	var tipos := tipos_da_onda(n)
-	var pesos := {"slime": 5.0, "morcego": 3.0, "golem": 1.2 + n * 0.08, "espectro": 1.0 + n * 0.06, "sapador": 0.8 + n * 0.05}
+	var pesos := {"slime": 5.0, "morcego": 3.0, "golem": 1.2 + n * 0.08, "espectro": 1.0 + n * 0.06, "sapador": 0.8 + n * 0.05,
+		"zumbi": 3.0 + n * 0.1, "esqueleto": 1.6 + n * 0.1, "sombra": 0.9 + n * 0.07}
 	for i in total:
 		var soma := 0.0
 		for t in tipos:
@@ -196,7 +204,7 @@ func descricao_proxima() -> String:
 	var n := Jogo.onda + 1
 	var nomes := []
 	for t in tipos_da_onda(n):
-		nomes.append(Inimigo.TIPOS[t]["nome"])
+		nomes.append(Inimigo.dados_de(t)["nome"])
 	var s := "Nv %d  ·  %s" % [nivel_base(n), ", ".join(nomes)]
 	if chance_elite(n) > 0.0:
 		s += "  ·  Elites %d%%" % int(chance_elite(n) * 100)

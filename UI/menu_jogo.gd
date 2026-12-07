@@ -36,7 +36,7 @@ func _ready() -> void:
 	_painel.add_child(v)
 	var cab := HBoxContainer.new()
 	v.add_child(cab)
-	var titulo := Jogo.rotulo("Orb Knight", 34, Jogo.COR_OURO, Jogo.FONTE_TITULO)
+	var titulo := Jogo.rotulo("Orb of Fury", 34, Jogo.COR_OURO, Jogo.FONTE_TITULO)
 	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(titulo)
 	_lbl_ouro = Jogo.rotulo("", 24, Jogo.COR_OURO_CLARO, Jogo.FONTE_TITULO)
@@ -381,10 +381,12 @@ func _aba_bestiario() -> Control:
 	intro.custom_minimum_size = Vector2(1060, 0)
 	v.add_child(intro)
 	var arquivos := {"slime": "andar_baixo.png", "morcego": "voar.png", "golem": "andar_baixo.png",
-		"espectro": "andar_baixo.png", "sapador": "andar_baixo.png", "slime_rei": "andar_baixo.png"}
-	var desde := {"slime": 1, "morcego": 2, "golem": 3, "espectro": 4, "sapador": 3, "slime_rei": 5}
-	for tipo in ["slime", "morcego", "golem", "sapador", "espectro", "slime_rei"]:
-		var d: Dictionary = Inimigo.TIPOS[tipo]
+		"espectro": "andar_baixo.png", "sapador": "andar_baixo.png", "slime_rei": "andar_baixo.png",
+		"zumbi": "andar_baixo.png", "esqueleto": "andar_baixo.png", "sombra": "andar_baixo.png"}
+	var desde := {"slime": 1, "morcego": 2, "golem": 3, "espectro": 4, "sapador": 3, "slime_rei": 5,
+		"zumbi": 2, "esqueleto": 4, "sombra": 6}
+	for tipo in ["slime", "morcego", "zumbi", "golem", "sapador", "espectro", "esqueleto", "sombra", "slime_rei"]:
+		var d: Dictionary = Inimigo.dados_de(tipo)
 		var linha := HBoxContainer.new()
 		linha.add_theme_constant_override("separation", 16)
 		v.add_child(linha)

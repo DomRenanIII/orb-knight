@@ -51,3 +51,15 @@ static func adicionar(pai: Node, ajustes := {}) -> PosProcesso:
 	p.add_child(r)
 	pai.add_child(p)
 	return p
+
+
+func _ready() -> void:
+	add_to_group("pos_processo")
+
+
+## Escurece a tela por um tempo (usado pela Fome Sem Rosto) e volta devagar
+func escurecer(quanto: float, duracao: float) -> void:
+	var tw := create_tween()
+	tw.tween_method(func(v: float): material.set_shader_parameter("escurecer", v), 0.0, quanto, 0.5)
+	tw.tween_interval(duracao)
+	tw.tween_method(func(v: float): material.set_shader_parameter("escurecer", v), quanto, 0.0, 1.2)

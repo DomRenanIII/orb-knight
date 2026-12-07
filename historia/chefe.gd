@@ -4,6 +4,9 @@ extends Inimigo
 ##  - A Mãe Podre: salto esmagador (deixa lento), pare filhotes de slime.
 ##  - O Guardião Juramentado: esmagada em área, chuva de pedras com aviso, investida.
 ##  - Bispo Caliban: anel de maldições, invoca espectros, raio do Eclipse, se teleporta na fase 2.
+##  - Ossian, o Rei Sem Carne (Catacumbas): corte em arco, lanças de osso em linha, chama esqueletos, giro na fase 2.
+##  - A Fome Sem Rosto (Poço): mergulha na sombra e surge embaixo de você, anel de tentáculos,
+##    chama criaturas sombrias e, na fase 2, apaga a luz e dá botes.
 
 signal chefe_morto(chefe)
 
@@ -73,7 +76,31 @@ func _tentar_atacar(alvo) -> void:
 				await _raio_eclipse(alvo)
 			if fase == 2 and randf() < 0.5:
 				await _teleporte(alvo)
-	_t_padrao = (2.2 if fase == 1 else 1.4) * randf_range(0.8, 1.2)
+		"rei_ossudo":
+			var r3 := randf()
+			if fase == 2 and r3 < 0.3:
+				await _giro(alvo)
+			elif r3 < 0.55:
+				await _corte_arco(alvo)
+			elif r3 < 0.8:
+				await _lancas_osso(alvo)
+			elif _filhos.size() < 4:
+				await _chamar("esqueleto", 2 if fase == 1 else 3)
+			else:
+				await _corte_arco(alvo)
+		"devorador":
+			var r4 := randf()
+			if fase == 2 and r4 < 0.3:
+				await _bote(alvo)
+			elif r4 < 0.5:
+				await _mergulho(alvo)
+			elif r4 < 0.8:
+				await _anel_tentaculos()
+			elif _filhos.size() < 4:
+				await _chamar("sombra", 2)
+			else:
+				await _mergulho(alvo)
+	_t_padrao = (1.8 if fase == 1 else 1.1) * randf_range(0.8, 1.2)
 	_ocupado = false
 
 
@@ -229,6 +256,151 @@ func _teleporte(alvo) -> void:
 	global_position = alvo.global_position + Vector2.from_angle(randf() * TAU) * 260.0
 	Efeito.criar(get_parent(), "nova_gelo", global_position, 1.0, 0)
 	_sprite.modulate.a = 1.0
+
+
+# ------------------------------------------------------------------ Rei Sem Carne
+func _corte_arco(alvo) -> void:
+	var dir: Vector2 = global_position.direction_to(alvo.global_position)
+	for a in [-0.6, 0.0, 0.6]:
+		_aviso_em(global_position + dir.rotated(a) * 110.0, 1.6, 0.7)
+	_sprite.play("ataque")
+	_atacando = true
+	await _espera(0.7)
+	if _jogador and not _jogador.morto:
+		var rel: Vector2 = _jogador.global_position - global_position
+		if rel.length() < 190.0 and absf(rel.angle_to(dir)) < 1.1:
+			_jogador.receber_ataque(dano_contato * 1.3, global_position, {"empurrao": 620.0, "sangramento": [2.0, 3.0]})
+	Efeito.criar(get_parent(), "impacto", global_position + dir * 90.0, 2.6, 6)
+	_sacudir(7.0)
+	_atacando = false
+
+
+func _lancas_osso(alvo) -> void:
+	_sprite.play("ataque")
+	var dir: Vector2 = global_position.direction_to(alvo.global_position)
+	var n := 9 if fase == 1 else 13
+	var pontos := []
+	for k in n:
+		var p: Vector2 = global_position + dir * (70.0 + k * 58.0)
+		pontos.append(p)
+		_aviso_em(p, 1.0, 0.9)
+	if fase == 2: # segunda fileira cruzada
+		var d2 := dir.orthogonal()
+		for k in range(-5, 6):
+			var p2: Vector2 = alvo.global_position + d2 * k * 58.0
+			pontos.append(p2)
+			_aviso_em(p2, 1.0, 0.9)
+	await _espera(0.9)
+	for p in pontos:
+		Efeito.criar(get_parent(), "poeira", p, 2.0, 0)
+		_impacto(p, 46.0, dano_contato * 0.9, {"empurrao": 300.0})
+		await get_tree().create_timer(0.03, false).timeout
+	_sacudir(5.0)
+
+
+func _giro(alvo) -> void:
+	_sprite.modulate = Color(1.6, 0.8, 1.6)
+	await _espera(0.45)
+	var t := 0.0
+	var t_hit := 0.0
+	while t < 1.8 and not morto:
+		var d := get_physics_process_delta_time()
+		t += d
+		t_hit -= d
+		_sprite.rotation += d * 18.0
+		if _jogador:
+			velocity = global_position.direction_to(_jogador.global_position) * 240.0
+			move_and_slide()
+			if t_hit <= 0.0 and global_position.distance_to(_jogador.global_position) < 110.0:
+				t_hit = 0.35
+				_jogador.receber_ataque(dano_contato * 0.7, global_position, {"empurrao": 500.0})
+		await get_tree().physics_frame
+	_sprite.rotation = 0.0
+	_sprite.modulate = Color(1.25, 0.85, 0.85)
+
+
+func _chamar(t: String, n: int) -> void:
+	_sprite.play("ataque")
+	_atacando = true
+	await _espera(0.6)
+	for i in n:
+		var e := Inimigo.new()
+		e.tipo = t
+		e.nivel = maxi(1, nivel + 1)
+		e.casa = global_position
+		e.position = global_position + Vector2.from_angle(TAU * i / n) * 110.0
+		get_parent().add_child(e)
+		e._alerta = 10.0
+		_filhos.append(e)
+		e.tree_exiting.connect(func(): _filhos.erase(e))
+		var fx := Efeito.criar(get_parent(), "explosao", e.position, 1.2, 6)
+		if fx:
+			fx.modulate = Color(0.7, 0.5, 1.0)
+	_atacando = false
+
+
+# ------------------------------------------------------------------ A Fome Sem Rosto
+func _mergulho(alvo) -> void:
+	var tw := create_tween()
+	tw.tween_property(_sprite, "modulate:a", 0.0, 0.35)
+	collision_layer = 0
+	await _espera(0.6)
+	var destino: Vector2 = alvo.global_position
+	_aviso_em(destino + Vector2(0, 10), 2.8, 0.9)
+	await _espera(0.9)
+	global_position = destino
+	_sprite.modulate.a = 1.0
+	collision_layer = Jogo.CAMADA_INIMIGOS
+	_sprite.play("ataque")
+	_impacto(destino, 120.0, dano_contato * 1.4, {"empurrao": 700.0, "maldicao": [1.5, 0.75, 3.0]})
+	var fx := Efeito.criar(get_parent(), "explosao", destino, 3.0, 6)
+	if fx:
+		fx.modulate = Color(0.55, 0.25, 0.9)
+	_sacudir(11.0)
+
+
+func _anel_tentaculos() -> void:
+	_sprite.play("ataque")
+	_atacando = true
+	await _espera(0.45)
+	var n := 12 if fase == 1 else 18
+	for onda in (1 if fase == 1 else 2):
+		for i in n:
+			var a := TAU * i / n + onda * 0.17
+			var alvo_fake := Node2D.new()
+			get_parent().add_child(alvo_fake)
+			alvo_fake.global_position = global_position + Vector2.from_angle(a) * 900.0
+			var p := Projetil.maldicao(get_parent(), global_position + Vector2(0, 16), alvo_fake, int(dano_contato * 0.45),
+				{"maldicao": [1.4, 0.8, 3.0], "empurrao": 140.0})
+			p.velocidade = 250.0
+			p.alcance = 900.0
+			get_tree().create_timer(5.0).timeout.connect(alvo_fake.queue_free)
+		await _espera(0.35)
+	_atacando = false
+
+
+func _bote(alvo) -> void:
+	# fase 2: as trevas engolem a luz e ele dá botes rápidos
+	var pos_proc = get_tree().get_first_node_in_group("pos_processo")
+	if pos_proc and pos_proc.has_method("escurecer"):
+		pos_proc.escurecer(0.55, 4.0)
+	for k in 3:
+		if morto or _jogador == null:
+			break
+		var dir: Vector2 = global_position.direction_to(_jogador.global_position)
+		_sprite.modulate = Color(1.5, 0.7, 1.6)
+		await _espera(0.35)
+		_sprite.modulate = Color(1.25, 0.85, 0.85)
+		var t := 0.0
+		while t < 0.32 and not morto:
+			t += get_physics_process_delta_time()
+			velocity = dir * 760.0
+			move_and_slide()
+			if _jogador and global_position.distance_to(_jogador.global_position) < 90.0:
+				_jogador.receber_ataque(dano_contato, global_position, {"empurrao": 600.0, "sangramento": [2.0, 3.0]})
+				break
+			await get_tree().physics_frame
+		await _espera(0.2)
 
 
 # ------------------------------------------------------------------ util

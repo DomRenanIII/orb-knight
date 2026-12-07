@@ -2,8 +2,9 @@ class_name Interagivel
 extends StaticBody2D
 ## Coisas do modo história com que o jogador interage (tecla E):
 ## NPCs (Maren, Doran), altares de brasa (checkpoint), notas de lore e a mancha de Essência.
+## Masmorras: entrada (no mundo), saída (escada), baú e portal.
 
-@export_enum("npc", "altar", "nota", "mancha") var tipo := "npc"
+@export_enum("npc", "altar", "nota", "mancha", "entrada", "saida", "bau", "portal") var tipo := "npc"
 @export var id := ""
 
 var _sprite: AnimatedSprite2D
@@ -51,7 +52,37 @@ func _ready() -> void:
 		"mancha":
 			_sprite.sprite_frames = Quadros.tira("res://historia/arte/mancha.png", Vector2i(40, 32), 8.0, true)
 			z_index = -1
+		"entrada":
+			var tema := "poco" if id == "poco" else "catacumba"
+			_sprite.sprite_frames = Quadros.tira("res://masmorra/arte/entrada_%s.png" % tema, Vector2i(96, 80), 1.0, true)
+			_sprite.offset = Vector2(0, -36)
+			var luz := PointLight2D.new()
+			luz.texture = _textura_luz()
+			luz.color = Color(1.0, 0.5, 0.3) if tema == "catacumba" else Color(0.65, 0.4, 1.0)
+			luz.energy = 0.8
+			luz.texture_scale = 2.2
+			luz.position = Vector2(0, -20)
+			add_child(luz)
+		"saida":
+			_sprite.sprite_frames = Quadros.tira("res://masmorra/arte/escada.png", Vector2i(32, 32), 1.0, true)
+			z_index = -1
+		"bau":
+			_sprite.sprite_frames = Quadros.tira("res://masmorra/arte/bau.png", Vector2i(32, 32), 1.0, false)
+			_sprite.offset = Vector2(0, -8)
+			_colisao(14.0)
+			collision_layer = Jogo.CAMADA_CENARIO
+		"portal":
+			_sprite.sprite_frames = Quadros.tira("res://masmorra/arte/portal.png", Vector2i(48, 48), 10.0, true)
+			var lp := PointLight2D.new()
+			lp.texture = _textura_luz()
+			lp.color = Color(0.7, 0.4, 1.0)
+			lp.energy = 1.2
+			lp.texture_scale = 3.0
+			add_child(lp)
 	_sprite.play("default")
+	if tipo == "bau":
+		_sprite.stop()
+		_sprite.frame = 1 if aberto() else 0
 
 
 func _colisao(r: float) -> void:
@@ -82,8 +113,20 @@ static func _textura_luz() -> Texture2D:
 	return g
 
 
+func aberto() -> bool:
+	return Jogo.historia.get("bau_" + id, false)
+
+
 func texto_interacao() -> String:
 	match tipo:
+		"entrada":
+			return "E: Descer em " + Masmorra.DEFS.get(id, {"nome": "?"})["nome"]
+		"saida":
+			return "E: Subir de volta"
+		"bau":
+			return "" if aberto() else "E: Abrir o baú"
+		"portal":
+			return "E: Atravessar o portal"
 		"npc":
 			return "E: Falar com " + Roteiro.PERSONAGENS[id]["nome"]
 		"altar":
@@ -119,4 +162,18 @@ func interagir(jogador) -> void:
 		"altar":
 			if mundo:
 				await mundo.usar_altar(id, self, jogador)
+		"entrada":
+			if mundo:
+				mundo.entrar_masmorra(id)
+				return
+		"saida", "portal", "bau":
+			var m = get_tree().get_first_node_in_group("masmorra")
+			if m:
+				if tipo == "bau":
+					if not aberto():
+						m.abrir_bau(self)
+						_sprite.frame = 1
+				else:
+					m.usar_saida(tipo)
+					return
 	_ocupado = false
