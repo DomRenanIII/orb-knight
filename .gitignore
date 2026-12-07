@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+_backup_antes_claude/
+__pycache__/
+*.exe
+*.pck
+*.x86_64
+_teste*

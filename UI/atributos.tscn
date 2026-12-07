@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b24lk2qwclume"]
+
+[ext_resource type="Script" uid="uid://bnf6tfbklvyc6" path="res://UI/atributos.gd" id="1_terbi"]
+[ext_resource type="Texture2D" uid="uid://bay5oq6cksn5v" path="res://UI/UI jogador/tela de atributos/atributos.png" id="1_trxcu"]
+
+[node name="UIatributos" type="Control" unique_id=2028216238]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_terbi")
+
+[node name="moldura" type="TextureRect" parent="." unique_id=246859908]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.72
+anchor_right = 1.0
+anchor_bottom = 0.74100006
+offset_left = 0.5599365
+offset_right = -282.0
+offset_bottom = -420.16803
+grow_horizontal = 0
+scale = Vector2(8, 8)
+texture = ExtResource("1_trxcu")
+expand_mode = 1
+
+[node name="rankpoder" type="Label" parent="moldura" unique_id=348301661]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28100002
+anchor_top = 0.256
+anchor_right = 0.52900004
+anchor_bottom = 0.326
+offset_left = 0.009999275
+offset_top = 0.01499939
+offset_right = 56.089996
+offset_bottom = 23.815
+scale = Vector2(0.15, 0.15)
+theme_override_font_sizes/font_size = 20
+text = "RANK : 0"
+
+[node name="ranktamanho" type="Label" parent="moldura" unique_id=1918698215]
+modulate = Color(0, 0.015686275, 0.039215688, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48700002
+anchor_top = 0.44000003
+anchor_right = 0.694
+anchor_bottom = 0.51000005
+offset_left = 0.01999855
+offset_top = -0.025001526
+offset_right = 46.739998
+offset_bottom = 23.774998
+scale = Vector2(0.15, 0.15)
+theme_override_font_sizes/font_size = 20
+text = "RANK : 0"
+
+[node name="naoalocado" type="Label" parent="moldura" unique_id=1075718579]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.92300004
+anchor_right = 0.763
+anchor_bottom = 0.99300003
+offset_left = 0.25
+offset_top = -0.005001068
+offset_right = 170.73
+offset_bottom = 23.794998
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 20
+text = "pontos não alocado :"
+
+[node name="rankdestreza" type="Label" parent="moldura" unique_id=1581097332]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41200003
+anchor_top = 0.683
+anchor_right = 0.72
+anchor_bottom = 0.753
+offset_left = 0.01999855
+offset_top = 0.019996643
+offset_right = 69.7
+offset_bottom = 23.82
+scale = Vector2(0.15, 0.15)
+theme_override_font_sizes/font_size = 20
+text = "RANK : 0"
+
+[node name="uppoder" type="Button" parent="moldura" unique_id=1773766281]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65300006
+anchor_top = 0.252
+anchor_right = 0.721
+anchor_bottom = 0.33
+offset_left = 0.0049972534
+offset_top = 0.0050001144
+offset_right = 15.285
+offset_bottom = 26.324999
+scale = Vector2(0.15, 0.15)
+text = "+"
+
+[node name="uptamanho" type="Button" parent="moldura" unique_id=1422210220]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.841
+anchor_top = 0.42900002
+anchor_right = 0.91600007
+anchor_bottom = 0.51900005
+offset_left = -0.01499939
+offset_top = 0.0099983215
+offset_right = 16.984997
+offset_bottom = 30.609997
+scale = Vector2(0.15, 0.15)
+text = "+"
+
+[node name="updestreza" type="Button" parent="moldura" unique_id=1826776776]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.76900005
+anchor_top = 0.68100005
+anchor_right = 0.836
+anchor_bottom = 0.75900006
+offset_left = -0.010002136
+offset_top = 0.014995575
+offset_right = 15.309998
+offset_bottom = 26.334995
+scale = Vector2(0.15, 0.15)
+text = "+"
+
+[connection signal="pressed" from="moldura/uppoder" to="." method="_on_uppoder_pressed"]
+[connection signal="pressed" from="moldura/uptamanho" to="." method="_on_uptamanho_pressed"]
+[connection signal="pressed" from="moldura/updestreza" to="." method="_on_updestreza_pressed"]

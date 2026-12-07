@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://8bls5hw258sg"]
+
+[ext_resource type="Script" uid="uid://cdqx6m4klfuoo" path="res://UI/tela inicial/telainicial.gd" id="1_kbwq2"]
+
+[node name="telainicial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kbwq2")

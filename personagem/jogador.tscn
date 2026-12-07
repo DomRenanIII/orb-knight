@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://personagem/jogador.gd" id="1_jog"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_corpo"]
+radius = 17.0
+
+[node name="knight" type="CharacterBody2D" groups=["player"]]
+z_index = 1
+collision_layer = 1
+collision_mask = 18
+motion_mode = 1
+script = ExtResource("1_jog")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(3.5, 3.5)
+scale = Vector2(1.75, 1.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 9)
+shape = SubResource("CircleShape2D_corpo")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0

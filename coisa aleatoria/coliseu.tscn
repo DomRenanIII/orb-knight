@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://de6ud40gvli25"]
+
+[ext_resource type="PackedScene" uid="uid://cc3io4fb5c6pc" path="res://inimigos/slime/slime.tscn" id="2_km45r"]
+[ext_resource type="Script" uid="uid://qky2d8fnv6fw" path="res://inimigos/slime/spawner_slimes.gd" id="2_xnra4"]
+
+[node name="Spawner" type="Node2D" unique_id=526377096]
+editor_description = "lugar feito exclusivanente para testes de monstros contra o player
+"
+
+[node name="SpawnerSlimes" type="Node2D" parent="." unique_id=860707963]
+position = Vector2(-105, 0)
+script = ExtResource("2_xnra4")
+slime_scene = ExtResource("2_km45r")
+
+[node name="Timer" type="Timer" parent="SpawnerSlimes" unique_id=871558294]

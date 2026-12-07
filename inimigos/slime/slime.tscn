@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cc3io4fb5c6pc"]
+
+[ext_resource type="Script" path="res://inimigos/inimigo.gd" id="1_ini"]
+
+[node name="slime" type="CharacterBody2D"]
+script = ExtResource("1_ini")
+tipo = "slime"

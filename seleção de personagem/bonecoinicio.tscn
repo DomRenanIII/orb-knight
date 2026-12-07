@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://ivtyusm6xo1i"]
+
+[ext_resource type="Texture2D" uid="uid://dky3w21v72i7w" path="res://seleção de personagem/Boneco salão/direita/BSdireita.png" id="1_a86fg"]
+[ext_resource type="Texture2D" uid="uid://dypatpeam5g27" path="res://seleção de personagem/Boneco salão/direita/BSdireita2.png" id="2_83jdy"]
+[ext_resource type="Texture2D" uid="uid://dor6oujb75t4l" path="res://seleção de personagem/Boneco salão/direita/BSdireita3.png" id="3_ytiic"]
+[ext_resource type="Texture2D" uid="uid://wv7vv27h6ldf" path="res://seleção de personagem/Boneco salão/direita/BSdireita4.png" id="4_x6q7f"]
+[ext_resource type="Texture2D" uid="uid://csev28xay4h36" path="res://seleção de personagem/Boneco salão/direita/BSdireita5.png" id="5_dfus1"]
+[ext_resource type="Texture2D" uid="uid://cm1b75uqqc50l" path="res://seleção de personagem/Boneco salão/direita/BSdireita6.png" id="6_scsa7"]
+[ext_resource type="Texture2D" uid="uid://dqbmcku6b18nq" path="res://seleção de personagem/Boneco salão/esquerda/BSesquerda.png" id="7_wgu2k"]
+[ext_resource type="Texture2D" uid="uid://by6jnp4q1fif8" path="res://seleção de personagem/Boneco salão/esquerda/BSesquerda2.png" id="8_chpch"]
+[ext_resource type="Texture2D" uid="uid://cv1ykemtnf5ur" path="res://seleção de personagem/Boneco salão/esquerda/BSesquerda3.png" id="9_tkv6m"]
+[ext_resource type="Texture2D" uid="uid://cea624hqcwmww" path="res://seleção de personagem/Boneco salão/esquerda/BSesquerda4.png" id="10_cxvj5"]
+[ext_resource type="Texture2D" uid="uid://bwnt0got1vxoe" path="res://seleção de personagem/Boneco salão/esquerda/BSesquerda5.png" id="11_mkehk"]
+[ext_resource type="Texture2D" uid="uid://terpr3cum0b3" path="res://seleção de personagem/Boneco salão/esquerda/BSesquerda6.png" id="12_vhrci"]
+
+[sub_resource type="GDScript" id="GDScript_a86fg"]
+script/source = "extends CharacterBody2D
+
+@export var velocidade := 1050.0
+
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _physics_process(_delta):
+	var direcao := Input.get_axis(\"esquerda\", \"direita\")
+
+	velocity.x = direcao * velocidade
+	velocity.y = 0
+
+	move_and_slide()
+
+	if direcao < 0:
+		animated_sprite.play(\"BSesquerda\")
+
+	elif direcao > 0:
+		animated_sprite.play(\"BSdireita\")
+
+	else:
+		animated_sprite.stop()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5xie"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a86fg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_83jdy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ytiic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x6q7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dfus1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_scsa7")
+}],
+"loop": 1,
+"name": &"BSdireita",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_wgu2k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_chpch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tkv6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_cxvj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mkehk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vhrci")
+}],
+"loop": 1,
+"name": &"BSesquerda",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ul76j"]
+radius = 30.0
+
+[node name="bonecoinicio" type="CharacterBody2D" unique_id=1039254812]
+script = SubResource("GDScript_a86fg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1879654207]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_p5xie")
+animation = &"BSesquerda"
+frame = 3
+frame_progress = 0.81209373
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=492965134]
+position = Vector2(-4, -4)
+shape = SubResource("CircleShape2D_ul76j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=817155906]
+limit_left = 7
+limit_top = -2540
+limit_right = 10460
+limit_bottom = 550

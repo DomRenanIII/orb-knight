@@ -1,0 +1,2475 @@
+[gd_scene format=3 uid="uid://3qdvnm2csq25"]
+
+[ext_resource type="Texture2D" uid="uid://dhclxeppywu1a" path="res://mapa1/floresta/floresta.png" id="1_igog8"]
+[ext_resource type="PackedScene" uid="uid://cmdl1tu2e8i0i" path="res://mapa1/flores.tscn" id="2_ekhkb"]
+[ext_resource type="PackedScene" uid="uid://7pxtqxrisr0l" path="res://mapa1/pedra.tscn" id="3_drfso"]
+[ext_resource type="PackedScene" uid="uid://c5bdslhw5jfjd" path="res://mapa1/arvore.tscn" id="4_o8m4f"]
+[ext_resource type="PackedScene" uid="uid://dj4w427kvandb" path="res://mapa1/rio.tscn" id="5_drfso"]
+[ext_resource type="PackedScene" uid="uid://bpdmsnlvor3is" path="res://personagem/sprites/cavaleiro/character_body_2d.tscn" id="5_ekhkb"]
+
+[node name="floresta" type="Node2D" unique_id=2028167821]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=787673683]
+position = Vector2(200, -20752.5)
+scale = Vector2(8.355999, 8.5529995)
+texture = ExtResource("1_igog8")
+
+[node name="flores" parent="." unique_id=30958233 instance=ExtResource("2_ekhkb")]
+position = Vector2(-41, -1966)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores6" parent="flores" unique_id=59560195 instance=ExtResource("2_ekhkb")]
+position = Vector2(-107, -5879.001)
+
+[node name="flores" parent="flores/flores6" unique_id=1354608104 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6" unique_id=722840393 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6" unique_id=1977728006 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores6" unique_id=553818067 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores2" unique_id=1331806934 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores2" unique_id=1829044601 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores2" unique_id=257079893 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores6" unique_id=495334520 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores6" unique_id=874203952 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores6" unique_id=2073001555 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores3" unique_id=1797774434 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores3" unique_id=413187976 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores3" unique_id=449354867 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores6/flores3" unique_id=566603175 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores3/flores2" unique_id=1377754621 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores3/flores2" unique_id=1631619368 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores3/flores2" unique_id=1677817972 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores6/flores3" unique_id=360416804 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores6/flores3" unique_id=1701772242 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores6" unique_id=991476153 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores6" unique_id=407869703 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/flores6" unique_id=2100122012 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4" unique_id=1057617246 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4" unique_id=934742229 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4" unique_id=666964235 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores6/flores4" unique_id=784495702 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores2" unique_id=1906139052 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores2" unique_id=134017403 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores2" unique_id=1197392273 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores6/flores4" unique_id=1958777827 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores6/flores4" unique_id=929625599 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores6/flores4" unique_id=1687814491 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores3" unique_id=1342592454 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores3" unique_id=650609944 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores3" unique_id=2115687002 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores6/flores4/flores3" unique_id=1431690870 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores3/flores2" unique_id=1822430844 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores3/flores2" unique_id=118434682 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores3/flores2" unique_id=135023987 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores6/flores4/flores3" unique_id=1264439155 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores6/flores4/flores3" unique_id=443840082 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores6/flores4" unique_id=1519272233 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores6/flores4" unique_id=1742120808 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/flores6/flores4" unique_id=1811912237 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores4" unique_id=656050483 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores4" unique_id=1526608111 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores4" unique_id=42702374 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores6/flores4/flores4" unique_id=444184483 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores4/flores2" unique_id=1909296730 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores4/flores2" unique_id=957716010 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores4/flores2" unique_id=1535575266 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores6/flores4/flores4" unique_id=886045071 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores6/flores4/flores4" unique_id=1565563059 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores6/flores4/flores4" unique_id=678968113 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores4/flores3" unique_id=1342316397 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores4/flores3" unique_id=2116131693 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores4/flores3" unique_id=1366820872 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores6/flores4/flores4/flores3" unique_id=1682843429 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores6/flores4/flores4/flores3/flores2" unique_id=1732867096 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores6/flores4/flores4/flores3/flores2" unique_id=1533975860 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores6/flores4/flores4/flores3/flores2" unique_id=190613665 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores6/flores4/flores4/flores3" unique_id=1200153498 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores6/flores4/flores4/flores3" unique_id=1721274551 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores6/flores4/flores4" unique_id=656148809 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores6/flores4/flores4" unique_id=1003711796 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/flores6/flores4" unique_id=462163863 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/flores6/flores4" unique_id=1506637414 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/flores6" unique_id=595548854 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/flores6" unique_id=339775566 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore6" parent="flores" unique_id=352251813 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2686, -1856.0002)
+
+[node name="flores5" parent="flores" unique_id=1411404259 instance=ExtResource("2_ekhkb")]
+position = Vector2(55, -2816.0002)
+
+[node name="flores" parent="flores/flores5" unique_id=1878077920 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5" unique_id=1545592708 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5" unique_id=133667741 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores5" unique_id=1359266 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores2" unique_id=1136930119 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores2" unique_id=2121282996 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores2" unique_id=829461021 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores5" unique_id=1321573312 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores5" unique_id=2141769904 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores5" unique_id=357242904 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores3" unique_id=670875111 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores3" unique_id=1942104359 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores3" unique_id=755469724 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores5/flores3" unique_id=1349001710 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores3/flores2" unique_id=771816489 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores3/flores2" unique_id=994834174 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores3/flores2" unique_id=800698916 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores5/flores3" unique_id=435568585 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores5/flores3" unique_id=883863280 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores5" unique_id=1486291348 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores5" unique_id=981178435 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/flores5" unique_id=1405883021 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4" unique_id=1915639681 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4" unique_id=559130759 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4" unique_id=1689229795 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores5/flores4" unique_id=2052582415 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores2" unique_id=1307069805 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores2" unique_id=1071997207 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores2" unique_id=1015266792 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores5/flores4" unique_id=1328628866 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores5/flores4" unique_id=1313710456 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores5/flores4" unique_id=362550514 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores3" unique_id=273457945 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores3" unique_id=1088084812 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores3" unique_id=1597571962 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores5/flores4/flores3" unique_id=1815845795 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores3/flores2" unique_id=2124114203 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores3/flores2" unique_id=846129946 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores3/flores2" unique_id=790284761 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores5/flores4/flores3" unique_id=278844747 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores5/flores4/flores3" unique_id=1891029178 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores5/flores4" unique_id=207385759 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores5/flores4" unique_id=1477235513 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/flores5/flores4" unique_id=457922223 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores4" unique_id=1295601496 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores4" unique_id=2044127143 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores4" unique_id=1892010569 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores5/flores4/flores4" unique_id=1200454680 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores4/flores2" unique_id=2117814292 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores4/flores2" unique_id=581748077 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores4/flores2" unique_id=600633423 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores5/flores4/flores4" unique_id=1942227995 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores5/flores4/flores4" unique_id=1573231165 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores5/flores4/flores4" unique_id=2142594081 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores4/flores3" unique_id=969889624 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores4/flores3" unique_id=2013544444 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores4/flores3" unique_id=287780334 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores5/flores4/flores4/flores3" unique_id=580554305 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores5/flores4/flores4/flores3/flores2" unique_id=789026895 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores5/flores4/flores4/flores3/flores2" unique_id=1648717955 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores5/flores4/flores4/flores3/flores2" unique_id=1835739678 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores5/flores4/flores4/flores3" unique_id=930104032 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores5/flores4/flores4/flores3" unique_id=874065334 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores5/flores4/flores4" unique_id=991999616 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores5/flores4/flores4" unique_id=712136760 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/flores5/flores4" unique_id=1851160308 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/flores5/flores4" unique_id=508274804 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/flores5" unique_id=1655033072 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/flores5" unique_id=1758459553 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore5" parent="flores" unique_id=1685589728 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2741, 960.0001)
+
+[node name="flores" parent="flores" unique_id=1392680600 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores" unique_id=170005362 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores" unique_id=592478011 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores" unique_id=828609278 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores2" unique_id=405537010 instance=ExtResource("2_ekhkb")]
+position = Vector2(811, 583.9982)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores2" unique_id=1806651522 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores2" unique_id=1193524846 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(221, 1003.9983)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores" unique_id=430943683 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores" unique_id=850700876 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores" unique_id=1335152008 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores3" unique_id=242492583 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores3" unique_id=1925705309 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores3" unique_id=630370659 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores3" unique_id=1274496337 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores3/flores2" unique_id=2128533405 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores3" unique_id=300612710 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores3" unique_id=707362548 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore7" parent="flores" unique_id=1423520937 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2848, -4919.001)
+
+[node name="flores" parent="flores/arvore7" unique_id=575148341 instance=ExtResource("2_ekhkb")]
+position = Vector2(2757, -3828)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores" unique_id=606351989 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores" unique_id=383820093 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores" unique_id=830139462 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/flores" unique_id=777172291 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores2" unique_id=1900315183 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores2" unique_id=1725536328 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores2" unique_id=805273778 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/flores" unique_id=1618547154 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/flores" unique_id=263771938 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/flores" unique_id=1366840836 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores3" unique_id=1686857862 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores3" unique_id=543712599 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores3" unique_id=855571920 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/flores/flores3" unique_id=640177718 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores3/flores2" unique_id=1036859566 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores3/flores2" unique_id=953904484 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores3/flores2" unique_id=359380731 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/flores/flores3" unique_id=1532289349 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/flores/flores3" unique_id=218819822 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/flores" unique_id=581061933 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/flores" unique_id=517640639 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/flores" unique_id=1676837146 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4" unique_id=1012325335 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4" unique_id=627914298 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4" unique_id=850160461 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/flores/flores4" unique_id=1804033504 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores2" unique_id=2087992499 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores2" unique_id=2043239532 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores2" unique_id=1287062204 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/flores/flores4" unique_id=1918582649 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/flores/flores4" unique_id=69654041 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/flores/flores4" unique_id=146427699 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores3" unique_id=279078703 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores3" unique_id=362305001 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores3" unique_id=1651727786 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/flores/flores4/flores3" unique_id=1009675072 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores3/flores2" unique_id=1872201492 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores3/flores2" unique_id=67013869 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores3/flores2" unique_id=1187751253 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/flores/flores4/flores3" unique_id=439922454 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/flores/flores4/flores3" unique_id=1245756490 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/flores/flores4" unique_id=1703405764 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/flores/flores4" unique_id=1417602638 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/flores/flores4" unique_id=960695761 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores4" unique_id=66034871 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores4" unique_id=1656213805 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores4" unique_id=692679333 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/flores/flores4/flores4" unique_id=1823620726 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores4/flores2" unique_id=1109288058 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores4/flores2" unique_id=697311351 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores4/flores2" unique_id=1145934167 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/flores/flores4/flores4" unique_id=1314765335 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/flores/flores4/flores4" unique_id=178430641 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/flores/flores4/flores4" unique_id=550625770 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores4/flores3" unique_id=1588437733 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores4/flores3" unique_id=1498388184 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores4/flores3" unique_id=54751954 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/flores/flores4/flores4/flores3" unique_id=1000727586 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/flores/flores4/flores4/flores3/flores2" unique_id=1159506598 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/flores/flores4/flores4/flores3/flores2" unique_id=2133812873 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/flores/flores4/flores4/flores3/flores2" unique_id=63442071 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/flores/flores4/flores4/flores3" unique_id=1787094985 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/flores/flores4/flores4/flores3" unique_id=942203942 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/flores/flores4/flores4" unique_id=83826154 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/flores/flores4/flores4" unique_id=844961839 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/flores/flores4" unique_id=51103914 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/flores/flores4" unique_id=1388959547 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/flores" unique_id=491456995 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/flores" unique_id=1182399053 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7" unique_id=1054011966 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(16, -2868)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore" unique_id=1133848233 instance=ExtResource("2_ekhkb")]
+position = Vector2(2833, -4502.0005)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores" unique_id=1890169757 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores" unique_id=524448089 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores" unique_id=2015224585 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/flores" unique_id=452415193 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores2" unique_id=1998706104 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores2" unique_id=1586856527 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores2" unique_id=1442003143 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/flores" unique_id=301877479 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/flores" unique_id=2129976365 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/flores" unique_id=1942167692 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores3" unique_id=93459679 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores3" unique_id=1104038581 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores3" unique_id=1267593334 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/flores/flores3" unique_id=914345349 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores3/flores2" unique_id=588807003 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores3/flores2" unique_id=1302357694 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores3/flores2" unique_id=1995857491 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/flores/flores3" unique_id=886965766 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/flores/flores3" unique_id=144844922 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/flores" unique_id=412352186 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/flores" unique_id=1720799350 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/flores" unique_id=1624813171 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4" unique_id=1377692641 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4" unique_id=2031122098 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4" unique_id=1403092407 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/flores/flores4" unique_id=495225760 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores2" unique_id=808532309 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores2" unique_id=262327328 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores2" unique_id=791606174 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/flores/flores4" unique_id=971048129 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/flores/flores4" unique_id=2055550523 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/flores/flores4" unique_id=2034034553 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores3" unique_id=756674089 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores3" unique_id=690023344 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores3" unique_id=1272368421 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/flores/flores4/flores3" unique_id=2071710966 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores3/flores2" unique_id=478515284 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores3/flores2" unique_id=360525588 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores3/flores2" unique_id=362116237 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/flores/flores4/flores3" unique_id=1611395512 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/flores/flores4/flores3" unique_id=767681301 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/flores/flores4" unique_id=1700632042 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/flores/flores4" unique_id=1305647002 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/flores/flores4" unique_id=1159951447 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=1907399972 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=1835245760 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=1853084979 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=222755574 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores4/flores2" unique_id=1355362106 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores4/flores2" unique_id=43164048 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores4/flores2" unique_id=2039039618 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=1419243614 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=827765394 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=2109679269 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3" unique_id=1299786275 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3" unique_id=1981028929 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3" unique_id=1263869217 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3" unique_id=1232397940 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3/flores2" unique_id=829880273 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3/flores2" unique_id=386117627 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3/flores2" unique_id=301319711 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3" unique_id=23605403 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/flores/flores4/flores4/flores3" unique_id=765109424 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=83513873 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/flores/flores4/flores4" unique_id=1824639035 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/flores/flores4" unique_id=278505873 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/flores/flores4" unique_id=1439387817 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/flores" unique_id=1439547216 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/flores" unique_id=1644746501 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore" unique_id=1453319051 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(92, -3542.0005)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore" unique_id=478015217 instance=ExtResource("2_ekhkb")]
+position = Vector2(2750, -4590.001)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores" unique_id=2015034812 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores" unique_id=1265541244 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores" unique_id=1150419540 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/flores" unique_id=655735863 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores2" unique_id=772982516 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores2" unique_id=743427001 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores2" unique_id=747177841 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/flores" unique_id=506590627 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/flores" unique_id=1534637321 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/flores" unique_id=1606166426 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores3" unique_id=1235233930 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores3" unique_id=913459472 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores3" unique_id=1579422908 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/flores/flores3" unique_id=22567138 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores3/flores2" unique_id=1553609881 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores3/flores2" unique_id=972775281 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores3/flores2" unique_id=803743698 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/flores/flores3" unique_id=1158985567 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/flores/flores3" unique_id=1309439015 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/flores" unique_id=2065820904 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/flores" unique_id=1003689113 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/arvore/flores" unique_id=1565784068 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=1941902781 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=1546895064 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=537572706 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=473730136 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores2" unique_id=617202054 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores2" unique_id=295038533 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores2" unique_id=1475717566 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=501862431 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=1974787394 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=175669498 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3" unique_id=986581174 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3" unique_id=498333146 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3" unique_id=1855971922 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3" unique_id=1416173920 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3/flores2" unique_id=878679425 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3/flores2" unique_id=668354681 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3/flores2" unique_id=610582614 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3" unique_id=687659329 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores3" unique_id=1138378411 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=990801902 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=2088075458 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=1729738838 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=532746048 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=1822868962 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=411618303 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=1039700528 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1588416030 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1670018754 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1882715547 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=432645734 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=1545754566 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=237162885 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1381124757 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1758597059 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3" unique_id=403326672 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1290748569 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=327317707 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=730399859 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=2029517986 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3" unique_id=2138569471 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1596663609 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=469015218 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/flores/flores4/flores4" unique_id=2032911517 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=1926215669 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/arvore/flores/flores4" unique_id=1473335236 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/arvore/flores" unique_id=943504107 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/arvore/flores" unique_id=2097375944 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore" unique_id=1127917768 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(9, -3630.001)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore" unique_id=1810446339 instance=ExtResource("2_ekhkb")]
+position = Vector2(2995, -4167.0015)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=587374864 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=2040623590 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=1173934940 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=105981564 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores2" unique_id=567256480 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores2" unique_id=1386383723 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores2" unique_id=905554538 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=289512752 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=1095906657 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=652140147 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3" unique_id=1524952463 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3" unique_id=1959193750 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3" unique_id=1277055093 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3" unique_id=1457100528 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3/flores2" unique_id=1797489096 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3/flores2" unique_id=1660756866 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3/flores2" unique_id=189224392 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3" unique_id=711488709 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores3" unique_id=1548252416 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=1416595093 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=1923023754 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=147339985 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=91605965 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=78696904 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=1465423455 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=479492284 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores2" unique_id=1954845193 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores2" unique_id=1519443804 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores2" unique_id=1197772753 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=1112693566 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=1112971218 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=1279847872 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1740424903 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3" unique_id=218506808 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3" unique_id=953054247 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3" unique_id=481698977 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3/flores2" unique_id=634219855 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3/flores2" unique_id=1119757497 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3/flores2" unique_id=425638508 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3" unique_id=660040954 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1042063333 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=197733415 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=988577080 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=353394892 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=638354946 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=989477478 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1119096394 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1457761753 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1913086283 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores2" unique_id=849874069 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1165277879 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1343620038 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=580764615 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1671377998 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1604309518 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=547993577 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1059843593 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=205060699 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=204090104 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=2033963132 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=1819462592 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=460492522 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1431121392 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=511929081 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4/flores4" unique_id=803790001 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=2075907937 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/arvore/arvore/flores/flores4" unique_id=510574652 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=1036664179 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/arvore/arvore/flores" unique_id=1141583503 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore" unique_id=695351555 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(254, -3207.0015)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore" unique_id=1156475754 instance=ExtResource("2_ekhkb")]
+position = Vector2(2427, -3979.0015)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=2030224115 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=881695136 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=480301625 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=1047211525 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores2" unique_id=2044452930 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores2" unique_id=1489042802 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores2" unique_id=2091100194 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=88622374 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=1488061147 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=1386859208 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3" unique_id=25480645 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3" unique_id=206320747 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3" unique_id=107129112 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3" unique_id=72072483 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3/flores2" unique_id=208944047 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3/flores2" unique_id=455331543 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3/flores2" unique_id=616144461 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3" unique_id=793952166 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores3" unique_id=126072275 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=1900206993 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=46036560 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=28162387 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=395668429 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=1558141226 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=741135840 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=954771028 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores2" unique_id=1278147064 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores2" unique_id=917705148 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores2" unique_id=1845423577 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=442333734 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=1590935125 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=1113040686 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1157375774 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1705274795 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1635900447 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3" unique_id=805729134 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3/flores2" unique_id=1257573954 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3/flores2" unique_id=2107324365 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3/flores2" unique_id=1126598131 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1223021415 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores3" unique_id=1793110826 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=1703903836 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=935921345 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=662959835 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=266657570 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=190420296 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1887969722 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1624534640 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1505666286 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores2" unique_id=1610903236 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores2" unique_id=279358443 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1710640469 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=1152101468 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=2104566659 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1829131945 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=425044504 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1416866797 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=586495500 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=1077453396 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=1534767326 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3/flores2" unique_id=141042825 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=1737840180 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4/flores3" unique_id=323910575 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=770258932 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4/flores4" unique_id=677094345 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=1509603509 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores/flores4" unique_id=929555207 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=995863621 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/arvore7/arvore/arvore/arvore/arvore/flores" unique_id=1844426260 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/arvore7/arvore/arvore/arvore/arvore" unique_id=164085160 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-314, -3019.0015)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores" unique_id=606405666 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores" unique_id=1590365865 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores" unique_id=287957070 instance=ExtResource("2_ekhkb")]
+position = Vector2(3580, -141)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4" unique_id=1580889501 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4" unique_id=1062023336 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4" unique_id=1396513874 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores4" unique_id=1412127008 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores2" unique_id=940842408 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores2" unique_id=410030710 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores2" unique_id=963411327 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores4" unique_id=1755078891 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores4" unique_id=225973748 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores4" unique_id=1412859671 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores3" unique_id=1849596564 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores3" unique_id=33926104 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores3" unique_id=1129148104 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores4/flores3" unique_id=790666079 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores3/flores2" unique_id=1608852876 instance=ExtResource("2_ekhkb")]
+position = Vector2(473, 543.9964)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores3/flores2" unique_id=214163887 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores3/flores2" unique_id=287778652 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(112, 997.9966)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores4/flores3" unique_id=1906579134 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores4/flores3" unique_id=241898056 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores4" unique_id=943849904 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores4" unique_id=1824818987 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores4" parent="flores/flores4" unique_id=732627493 instance=ExtResource("2_ekhkb")]
+position = Vector2(-5318, -77.99999)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores4" unique_id=830031181 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores4" unique_id=254303364 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores4" unique_id=1072378836 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores4/flores4" unique_id=1697959375 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores4/flores2" unique_id=1542054161 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores4/flores2" unique_id=1841652473 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores4/flores2" unique_id=2022511331 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores4/flores4" unique_id=1322300264 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores4/flores4" unique_id=1721607308 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores3" parent="flores/flores4/flores4" unique_id=733634403 instance=ExtResource("2_ekhkb")]
+position = Vector2(-1732, 70.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores4/flores3" unique_id=527438766 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores4/flores3" unique_id=1325551359 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores4/flores3" unique_id=967549292 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores2" parent="flores/flores4/flores4/flores3" unique_id=728420786 instance=ExtResource("2_ekhkb")]
+position = Vector2(-119, 1337.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="flores" parent="flores/flores4/flores4/flores3/flores2" unique_id=1905754389 instance=ExtResource("2_ekhkb")]
+position = Vector2(633, 726.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra" parent="flores/flores4/flores4/flores3/flores2" unique_id=946602153 instance=ExtResource("3_drfso")]
+position = Vector2(945, 1214.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore" parent="flores/flores4/flores4/flores3/flores2" unique_id=718011306 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(223.00024, 1031.0021)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra2" parent="flores/flores4/flores4/flores3" unique_id=999739914 instance=ExtResource("3_drfso")]
+position = Vector2(193, 1825.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore2" parent="flores/flores4/flores4/flores3" unique_id=228173276 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-528.99976, 1642.002)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra3" parent="flores/flores4/flores4" unique_id=1952462130 instance=ExtResource("3_drfso")]
+position = Vector2(-1410, 564.00586)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore3" parent="flores/flores4/flores4" unique_id=452968628 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-2141.9998, 375.00195)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores/flores4" unique_id=819992828 instance=ExtResource("3_drfso")]
+position = Vector2(-5006, 410)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores/flores4" unique_id=690253825 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(-5728, 227)
+scale = Vector2(1, 0.99999994)
+
+[node name="pedra4" parent="flores" unique_id=866135542 instance=ExtResource("3_drfso")]
+position = Vector2(3892, 347)
+scale = Vector2(1, 0.99999994)
+
+[node name="arvore4" parent="flores" unique_id=1522869989 instance=ExtResource("4_o8m4f")]
+z_index = 2
+position = Vector2(3170.0002, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="rio" parent="." unique_id=1023003126 instance=ExtResource("5_drfso")]
+position = Vector2(459, -26597.998)
+scale = Vector2(1.7, 1.7)
+
+[node name="knight" parent="." unique_id=168565074 instance=ExtResource("5_ekhkb")]
+z_index = 2
+position = Vector2(-59, -23331.002)
+scale = Vector2(1, 0.99999994)

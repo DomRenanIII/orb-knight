@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://0ps4207td0q"]
+
+[ext_resource type="Script" uid="uid://e1cq34jo1506" path="res://mapa1/mapa.gd" id="1_31vt2"]
+[ext_resource type="PackedScene" path="res://personagem/jogador.tscn" id="4_0esr3"]
+[ext_resource type="Script" uid="uid://b66o5a4l80t5" path="res://mapa1/decoraçao.gd" id="5_gswnq"]
+[ext_resource type="PackedScene" uid="uid://c2o2tjxqxo0md" path="res://UI/hu_djogador.tscn" id="10_3cif1"]
+[ext_resource type="PackedScene" uid="uid://cwma0kiseqtu8" path="res://UI/transição/transição.tscn" id="11_q6uvy"]
+[ext_resource type="PackedScene" uid="uid://j5vhuyxrbkjx" path="res://UI/telademorte.tscn" id="12_yvb1m"]
+
+[node name="mapa" type="Node2D" groups=["mapa1"]]
+y_sort_enabled = true
+script = ExtResource("1_31vt2")
+
+[node name="Decoraçao" type="Node2D" parent="."]
+y_sort_enabled = true
+z_index = 1
+script = ExtResource("5_gswnq")
+
+[node name="knight" parent="." instance=ExtResource("4_0esr3")]
+position = Vector2(0, 190)
+
+[node name="HUDjogador" parent="." instance=ExtResource("10_3cif1")]
+
+[node name="transição" parent="HUDjogador" instance=ExtResource("11_q6uvy")]
+offset_left = -1.0
+offset_right = -1.0
+
+[node name="telademorte" parent="." instance=ExtResource("12_yvb1m")]

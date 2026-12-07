@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dj4w427kvandb"]
+
+[ext_resource type="Script" uid="uid://cw57hq1bs5fn3" path="res://rio.gd" id="1_0ykqj"]
+[ext_resource type="Texture2D" uid="uid://de841wc5qw2hy" path="res://mapa1/rio/rio1.png" id="1_4q6nf"]
+[ext_resource type="Texture2D" uid="uid://b5dqp6c0js4ia" path="res://mapa1/rio/rio2.png" id="2_aydk4"]
+[ext_resource type="Texture2D" uid="uid://0niw8neucpxo" path="res://mapa1/rio/rio3.png" id="3_0ykqj"]
+[ext_resource type="Texture2D" uid="uid://dr6havop45dmc" path="res://mapa1/rio/rio4.png" id="4_6plhn"]
+[ext_resource type="Texture2D" uid="uid://cxu2h1g7llpmj" path="res://mapa1/rio/rio5.png" id="5_0pb0u"]
+[ext_resource type="Texture2D" uid="uid://di17ttbfveoss" path="res://mapa1/rio/rio6.png" id="6_1mxgk"]
+[ext_resource type="Texture2D" uid="uid://d4j1dsww2baqi" path="res://mapa1/rio/rio7.png" id="7_1ktmq"]
+[ext_resource type="Texture2D" uid="uid://wht8c1ldblw" path="res://mapa1/rio/rio8.png" id="8_20wvh"]
+[ext_resource type="Texture2D" uid="uid://cvbxjmyti1o13" path="res://mapa1/rio/rio9.png" id="9_jssw5"]
+[ext_resource type="PackedScene" uid="uid://bpdmsnlvor3is" path="res://personagem/sprites/cavaleiro/character_body_2d.tscn" id="11_6plhn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r1ua2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4q6nf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_aydk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0ykqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6plhn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0pb0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1mxgk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1ktmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_20wvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jssw5")
+}],
+"loop": 1,
+"name": &"rio",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1l85"]
+size = Vector2(504, 523)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsopx"]
+size = Vector2(447, 528)
+
+[node name="rio" type="Node2D" unique_id=26718531]
+script = ExtResource("1_0ykqj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=950616923]
+sprite_frames = SubResource("SpriteFrames_r1ua2")
+animation = &"rio"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="AnimatedSprite2D" unique_id=1637976976]
+rect = Rect2(-532, -275, 1005, 527)
+
+[node name="knight" parent="." unique_id=168565074 groups=["ataque"] instance=ExtResource("11_6plhn")]
+position = Vector2(188, 746)
+collision_layer = 2
+collision_mask = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=183323666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=749326637]
+position = Vector2(220, -13.5)
+shape = SubResource("RectangleShape2D_l1l85")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=2117893867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=153449666]
+position = Vector2(-309.5, -13)
+shape = SubResource("RectangleShape2D_xsopx")
+
+[connection signal="screen_entered" from="AnimatedSprite2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="AnimatedSprite2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

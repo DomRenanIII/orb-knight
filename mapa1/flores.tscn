@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://cmdl1tu2e8i0i"]
+
+[ext_resource type="Texture2D" uid="uid://bpxwh1161h1iv" path="res://mapa1/flor1/flor5.png" id="1_fgyqv"]
+[ext_resource type="Texture2D" uid="uid://c3dbk7wdwabu" path="res://mapa1/flor1/flor4.png" id="2_p6gvj"]
+[ext_resource type="Texture2D" uid="uid://beexr2p4cbosx" path="res://mapa1/flor1/flor3.png" id="3_2pf7g"]
+[ext_resource type="Texture2D" uid="uid://bufcqmarfe7ey" path="res://mapa1/flor1/flor2.png" id="4_feost"]
+[ext_resource type="Texture2D" uid="uid://duhuxcbd2gnm" path="res://mapa1/flor1/flor1.png" id="5_u35tr"]
+[ext_resource type="Script" uid="uid://bvc2hd2mlgdl" path="res://mapa1/flor_1.gd" id="6_p6gvj"]
+[ext_resource type="Texture2D" uid="uid://d2bnjagm076ly" path="res://mapa1/flor2/flor5.png" id="6_rqrvh"]
+[ext_resource type="Texture2D" uid="uid://cvxvwlpcoqusr" path="res://mapa1/flor2/flor4.png" id="7_tbwq1"]
+[ext_resource type="Texture2D" uid="uid://rumtavnlhmit" path="res://mapa1/flor2/flor3.png" id="8_71yv7"]
+[ext_resource type="Texture2D" uid="uid://bnwghov3ralf8" path="res://mapa1/flor2/flor2.png" id="9_nouup"]
+[ext_resource type="Texture2D" uid="uid://c41fa0ux6vasa" path="res://mapa1/flor2/flor1.png" id="10_unmw6"]
+[ext_resource type="Texture2D" uid="uid://tku0xd6j8mir" path="res://mapa1/flor3/flor5.png" id="11_jmnww"]
+[ext_resource type="Script" uid="uid://cxx5n1jeicqcn" path="res://mapa1/flor_2.gd" id="12_2pf7g"]
+[ext_resource type="Texture2D" uid="uid://dnm40yat1plmx" path="res://mapa1/flor3/flor4.png" id="12_c8xps"]
+[ext_resource type="Texture2D" uid="uid://cgf7gr7v53lha" path="res://mapa1/flor3/flor3.png" id="13_aws2g"]
+[ext_resource type="Texture2D" uid="uid://byhtkeo72ljqt" path="res://mapa1/flor3/flor2.png" id="14_kdx6o"]
+[ext_resource type="Texture2D" uid="uid://dk7yjm6ja2r4d" path="res://mapa1/flor3/flor1.png" id="15_nexlt"]
+[ext_resource type="Script" uid="uid://ryx630i0h8gi" path="res://mapa1/flor_3.gd" id="18_feost"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r1ua2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fgyqv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p6gvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2pf7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_feost")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u35tr")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l1l85"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_rqrvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_tbwq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_71yv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_nouup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_unmw6")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsopx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_jmnww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_c8xps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_aws2g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kdx6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_nexlt")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 8.0
+}]
+
+[node name="flores" type="Node2D" unique_id=30958233]
+
+[node name="flor1" type="Node2D" parent="." unique_id=1976685397]
+position = Vector2(-433, 0)
+script = ExtResource("6_p6gvj")
+
+[node name="animaçãoflor1" type="AnimatedSprite2D" parent="flor1" unique_id=777250956]
+position = Vector2(-162, 103)
+sprite_frames = SubResource("SpriteFrames_r1ua2")
+animation = &"parado"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="flor1/animaçãoflor1" unique_id=159589885]
+rect = Rect2(-14, -17, 24, 27)
+
+[node name="flor2" type="Node2D" parent="." unique_id=609464456]
+position = Vector2(-328, 482)
+script = ExtResource("12_2pf7g")
+
+[node name="animaçãoflor2" type="AnimatedSprite2D" parent="flor2" unique_id=519924924]
+position = Vector2(259, 157)
+sprite_frames = SubResource("SpriteFrames_l1l85")
+animation = &"parado"
+frame_progress = 0.88040876
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="flor2/animaçãoflor2" unique_id=2053548321]
+rect = Rect2(-20, -22, 35, 40)
+
+[node name="flor3" type="Node2D" parent="." unique_id=1095149729]
+position = Vector2(320, 0)
+script = ExtResource("18_feost")
+
+[node name="animaçãoflor3" type="AnimatedSprite2D" parent="flor3" unique_id=1262490637]
+position = Vector2(66.5, -138.5)
+scale = Vector2(1.8999999, 2.0200002)
+sprite_frames = SubResource("SpriteFrames_xsopx")
+animation = &"parado"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="flor3/animaçãoflor3" unique_id=467828984]
+rect = Rect2(-14, -17, 25.03896, 28.25)
+
+[connection signal="screen_entered" from="flor1/animaçãoflor1/VisibleOnScreenNotifier2D" to="flor1" method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="flor1/animaçãoflor1/VisibleOnScreenNotifier2D" to="flor1" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="screen_entered" from="flor2/animaçãoflor2/VisibleOnScreenNotifier2D" to="flor2" method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="flor2/animaçãoflor2/VisibleOnScreenNotifier2D" to="flor2" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="screen_entered" from="flor3/animaçãoflor3/VisibleOnScreenNotifier2D" to="flor3" method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="flor3/animaçãoflor3/VisibleOnScreenNotifier2D" to="flor3" method="_on_visible_on_screen_notifier_2d_screen_exited"]

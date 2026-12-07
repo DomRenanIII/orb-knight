@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c5bdslhw5jfjd"]
+
+[ext_resource type="Texture2D" uid="uid://c2ueu6526sl8y" path="res://mapa1/arvore/arvore 5.png" id="1_j2gtf"]
+[ext_resource type="Script" uid="uid://cm8hqtgohtcdx" path="res://mapa1/arvore.gd" id="1_jcfqb"]
+[ext_resource type="Texture2D" uid="uid://dbwyg7fg0sidg" path="res://mapa1/arvore/arvore.png" id="1_qry3f"]
+[ext_resource type="Texture2D" uid="uid://clpxpvvohrcuw" path="res://mapa1/arvore/arvore 4.png" id="2_jcfqb"]
+[ext_resource type="Texture2D" uid="uid://csedu8ub44oic" path="res://mapa1/arvore/arvore 3.png" id="3_duk58"]
+[ext_resource type="Texture2D" uid="uid://cxmgtddkr4nhm" path="res://mapa1/arvore/arvore 2.png" id="4_0lcg0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1l85"]
+size = Vector2(35, 177)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r1ua2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j2gtf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jcfqb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_duk58")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0lcg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_qry3f")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 7.0
+}]
+
+[node name="arvore" type="Node2D" unique_id=592478011]
+script = ExtResource("1_jcfqb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1410055569]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1575106669]
+z_index = 1
+position = Vector2(185.5, -123.5)
+shape = SubResource("RectangleShape2D_l1l85")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=707075515]
+position = Vector2(181.50002, -152.25002)
+scale = Vector2(4.7300005, 4.0350003)
+sprite_frames = SubResource("SpriteFrames_r1ua2")
+animation = &"parado"
+frame_progress = 0.726631
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=517874735]
+position = Vector2(137, -105)
+rect = Rect2(-64, -229, 227, 303)
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
